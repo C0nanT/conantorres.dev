@@ -1,6 +1,5 @@
 import { Button } from '@/components/ui/button'
 import { Link } from '@/lib/navigation'
-import { getBooks } from '@/lib/reader/book-progress'
 import { site } from '@/lib/site-data'
 import { ArrowUpRight, BookOpen, Github, Hammer } from 'lucide-react'
 import { getTranslations } from 'next-intl/server'
@@ -8,8 +7,7 @@ import { getTranslations } from 'next-intl/server'
 export async function StudyingSection() {
   const t = await getTranslations('studying')
   const { book: bookNote, project, news } = site.studying
-  const book = getBooks().find((item) => item.id === bookNote.id)
-  const progress = book?.progress ?? 0
+  const book = site.books.recommended.find((item) => item.id === bookNote.id)
 
   return (
     <section
@@ -38,18 +36,6 @@ export async function StudyingSection() {
                   {book.title}
                 </h3>
                 <p className="text-muted-foreground">{bookNote.note}</p>
-                <div
-                  aria-hidden="true"
-                  className="h-2 w-full max-w-xs overflow-hidden rounded-full bg-muted max-sm:mx-auto"
-                >
-                  <div
-                    className="h-full rounded-full bg-primary"
-                    style={{ width: `${progress}%` }}
-                  />
-                </div>
-                <p className="sr-only">
-                  {progress}% {t('progress')}
-                </p>
                 <Link
                   href="/books"
                   className="inline-flex items-center gap-1 text-sm font-medium text-primary underline-offset-4 hover:underline"
