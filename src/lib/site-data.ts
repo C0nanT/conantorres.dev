@@ -318,16 +318,6 @@ export function getSocialSameAs(): string[] {
   return [site.social.linkedin.url, site.social.github.url]
 }
 
-export function getBookProgress(book: RecommendedBook): number | undefined {
-  if (book.status === 'read') {
-    return 100
-  }
-  if (book.status === 'to-read') {
-    return 0
-  }
-  return book.progress
-}
-
 /**
  * The book with this id when it is marked `readable`, else undefined. Takes
  * `unknown` because server actions pass untrusted arguments straight in.

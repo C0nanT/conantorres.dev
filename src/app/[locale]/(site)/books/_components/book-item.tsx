@@ -1,21 +1,18 @@
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Link } from '@/lib/navigation'
-import { type RecommendedBook, getBookProgress } from '@/lib/site-data'
+import type { RecommendedBook } from '@/lib/site-data'
 import { cn } from '@/lib/styling'
 import { BookOpen, ExternalLink, Star } from 'lucide-react'
-import { useFormatter, useTranslations } from 'next-intl'
+import { useTranslations } from 'next-intl'
 import Image from 'next/image'
 import { ReadingBadge } from './reading-badge'
 
 const COVER_SIZES = '144px'
 
-// Grayscale cover underneath; the coloured copy is revealed from the bottom
-// up as `progress` grows (0 = fully grey, 100 = fully coloured).
-function CoverArt({
-  book,
-  progress,
-}: { book: RecommendedBook; progress: number }) {
+// Coloured cover for books read or being read; grey and faded for to-read.
+// Reading progress is deliberately not shown.
+function BookCover({ book }: { book: RecommendedBook }) {
   if (!book.cover) {
     return (
       <div
@@ -44,62 +41,8 @@ function CoverArt({
         alt={book.title}
         fill={true}
         sizes={COVER_SIZES}
-        className={cn(
-          'object-cover grayscale',
-          book.status === 'reading' && 'opacity-50'
-        )}
+        className={cn('object-cover', book.status === 'to-read' && 'grayscale')}
       />
-      <Image
-        src={book.cover}
-        alt=""
-        aria-hidden={true}
-        fill={true}
-        sizes={COVER_SIZES}
-        className="object-cover"
-        style={{ clipPath: `inset(${100 - progress}% 0 0 0)` }}
-      />
-      {progress > 0 && progress < 100 && (
-        <div
-          aria-hidden={true}
-          className="absolute inset-x-0 border-t-2 border-dotted border-black/40"
-          style={{ top: `${100 - progress}%` }}
-        />
-      )}
-    </div>
-  )
-}
-
-// CSS-only tooltip (no tooltip lib in the project); the text is decorative
-// because the reading progress is already announced to screen readers.
-function BookCover({
-  book,
-  progress,
-}: { book: RecommendedBook; progress: number | undefined }) {
-  const t = useTranslations('books')
-  const format = useFormatter()
-  const updatedAt = book.progressUpdatedAt
-    ? format.dateTime(new Date(book.progressUpdatedAt), {
-        dateStyle: 'medium',
-        timeZone: 'UTC',
-      })
-    : undefined
-
-  return (
-    <div className="group relative h-fit w-24 sm:w-36">
-      <CoverArt book={book} progress={progress ?? 0} />
-      {progress !== undefined && (
-        <span
-          aria-hidden={true}
-          className="pointer-events-none absolute -top-12 left-1/2 z-10 -translate-x-1/2 whitespace-nowrap rounded-md bg-foreground px-2.5 py-1 text-center text-xs font-medium text-background opacity-0 shadow-md transition-opacity group-hover:opacity-100 motion-reduce:transition-none"
-        >
-          {t('readPercent', { progress })}
-          {updatedAt && (
-            <span className="block text-[10px] font-normal opacity-70">
-              {t('updatedAt', { date: updatedAt })}
-            </span>
-          )}
-        </span>
-      )}
     </div>
   )
 }
@@ -138,15 +81,15 @@ function BookRating({ rating = 0 }: { rating?: number }) {
 }
 
 export function BookItem({ book }: { book: RecommendedBook }) {
-  const progress = getBookProgress(book)
-
   // From sm up: the cover spans both rows on the left, heading and body share
   // the right column. Below sm: a small cover beside the heading, and the body
   // full width underneath, so each book takes far less scrolling.
   return (
     <article className="grid gap-5 py-10 first:pt-0last:pb-0 max-sm:grid-cols-[6rem_1fr] max-sm:gap-4 max-sm:py-8 sm:grid-cols-[144px_1fr] sm:grid-rows-[auto_1fr] sm:gap-y-3">
       <div className="sm:row-span-2">
-        <BookCover book={book} progress={progress} />
+        <div className="group relative h-fit w-24 sm:w-36">
+          <BookCover book={book} />
+        </div>
       </div>
       <BookHeading book={book} />
       <BookBody book={book} />
@@ -196,11 +139,6 @@ function BookBody({ book }: { book: RecommendedBook }) {
       </div>
       <div className="flex flex-wrap items-center gap-4">
         <BookRating rating={book.rating} />
-        {book.status === 'reading' && book.progress !== undefined && (
-          <span className="sr-only">
-            {t('progressLabel', { progress: book.progress })}
-          </span>
-        )}
         <Button asChild={true} size="sm" className="w-fit">
           <a href={book.url} target="_blank" rel="noopener noreferrer">
             {t('viewOnAmazon')}
