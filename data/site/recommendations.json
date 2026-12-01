@@ -1,6 +1,26 @@
 {
   "recommendations": [
     {
+      "id": "rodrigo-gomes",
+      "photo": "/recommendations/rodrigo.jpeg",
+      "name": "Rodrigo Gomes",
+      "headline": "Gestão Pública e Privada",
+      "company": "DPESC",
+      "relationship": "Trabalhamos na mesma equipe",
+      "date": "novembro de 2026",
+      "text": "Trabalho com o Conan na Defensoria Pública do Estado de Santa Catarina (DPESC) e recomendo o trabalho dele com convicção.\nEle leva a excelência a sério em cada etapa do processo. Cuida da arquitetura, dos padrões de qualidade e de cada detalhe das entregas. É perfeccionista no melhor sentido, visto que não se contenta com o que apenas funciona e busca soluções bem construídas, seguras e sustentáveis.\nComo líder, combina exigência técnica com cuidado com as pessoas. Organiza o time, define direções claras, compartilha conhecimento e ajuda cada integrante a crescer. Também está sempre atento a novas formas de trabalhar e traz inovação para a rotina da equipe.\nQualquer organização ganha com um profissional tão comprometido com a qualidade e com o desenvolvimento do time como o Conan."
+    },
+    {
+      "id": "amilton-vicente",
+      "photo": "/recommendations/amilton.jpeg",
+      "name": "Amilton Vicente",
+      "headline": "Gerente de Tecnologia da Informação",
+      "company": "DPESC",
+      "relationship": "Supervisionou Conan diretamente",
+      "date": "novembro de 2026",
+      "text": "Tive a sorte de contratar o Conan na Defensoria Pública de SC. É raro achar alguém que consiga ter tanta agilidade nas entregas sem deixar o planejamento de lado. Ele domina muito a parte técnica e tem um jeito muito tranquilo e didático de passar o que sabe pro resto do time. Recomendo de olhos fechados!"
+    },
+    {
       "id": "kaio-cabral-dpesc",
       "photo": "/recommendations/kaio.png",
       "name": "Kaio Cabral",
