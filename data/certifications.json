@@ -3,6 +3,26 @@
   "fetchedAt": "2026-10-01",
   "certifications": [
     {
+      "id": "anthropic-introduction-to-model-context-protocol",
+      "title": "Introduction to Model Context Protocol",
+      "issuer": "Anthropic",
+      "issuedAt": "2026-12",
+      "credentialId": "3b75907cad3254bac3a3b6d821c5ca08",
+      "url": "https://academy.claude.com/verify/3b75907cad3254bac3a3b6d821c5ca08",
+      "skills": ["Model Context Protocol (MCP)", "Python"],
+      "technologies": ["IA", "Claude", "MCP"]
+    },
+    {
+      "id": "anthropic-ai-fluency-framework-foundations",
+      "title": "AI Fluency: Framework and foundations",
+      "issuer": "Anthropic",
+      "issuedAt": "2026-12",
+      "credentialId": "f26d7686f668ea20adc2c1ff0d296416",
+      "url": "https://academy.claude.com/verify/f26d7686f668ea20adc2c1ff0d296416",
+      "skills": ["AI Fluency", "Responsible AI"],
+      "technologies": ["IA", "Claude"]
+    },
+    {
       "id": "tce-sc-seguranca-da-informacao-na-administracao-publica",
       "title": "Orientações sobre Segurança da Informação na Administração Pública",
       "issuer": "Tribunal de Contas de Santa Catarina",
@@ -28,23 +48,23 @@
       "technologies": ["Palestra", "Setor público", "IA"]
     },
     {
-      "id": "anthropic-ai-fluency-framework-foundations",
-      "title": "AI Fluency: Framework & Foundations",
+      "id": "anthropic-claude-101",
+      "title": "Claude 101",
       "issuer": "Anthropic",
       "issuedAt": "2026-05",
-      "credentialId": "6ah84k8a2tf8",
-      "url": "https://verify.skilljar.com/c/6ah84k8a2tf8",
-      "skills": ["AI Workflow Integration"],
+      "credentialId": "8e78ba6884a4260a3a9d6a6b97d8a62f",
+      "url": "https://academy.claude.com/verify/8e78ba6884a4260a3a9d6a6b97d8a62f",
+      "skills": ["Generative AI", "Prompt Engineering"],
       "technologies": ["IA", "Claude"]
     },
     {
       "id": "anthropic-claude-code-in-action",
-      "title": "Claude Code In Action",
+      "title": "Claude Code in action",
       "issuer": "Anthropic",
       "issuedAt": "2026-05",
-      "credentialId": "8p6qnvmnptiq",
-      "url": "https://verify.skilljar.com/c/8p6qnvmnptiq",
-      "skills": ["Agentic Workflows"],
+      "credentialId": "df3cd739253a229248bc54cc363eac96",
+      "url": "https://academy.claude.com/verify/df3cd739253a229248bc54cc363eac96",
+      "skills": ["Claude Code", "AI Agents"],
       "technologies": ["IA", "Claude"]
     },
     {
