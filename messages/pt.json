@@ -274,5 +274,29 @@
     "tape": "Em manutenção",
     "description": "Esta página está passando por ajustes e volta em breve.",
     "backToHome": "Voltar ao início"
+  },
+  "keycap": {
+    "pickerTitle": "Cor do switch",
+    "pickerDescription": "Muda o som da tecla para todo mundo que visitar o site.",
+    "switches": {
+      "blue": {
+        "name": "Azul",
+        "feel": "Clicky"
+      },
+      "brown": {
+        "name": "Marrom",
+        "feel": "Tátil"
+      },
+      "red": {
+        "name": "Vermelho",
+        "feel": "Linear"
+      },
+      "black": {
+        "name": "Preto",
+        "feel": "Linear pesado"
+      }
+    },
+    "tooSoon": "Calma! Espere uns segundos para trocar de novo.",
+    "saveFailed": "Não foi possível trocar o switch agora."
   }
 }

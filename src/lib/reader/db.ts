@@ -6,7 +6,7 @@ import { getDataDir } from './data-dir'
 // The reader's SQLite file. Opened lazily on the first query (never at module
 // load) so `pnpm build` runs without a data dir. The schema below is applied
 // idempotently on that first open. Only the data modules (reading-position,
-// later tables) import this; nothing else writes SQL.
+// bookmarks, keycap switch-store) import this; nothing else writes SQL.
 
 const LOG_PREFIX = '[reader-db]'
 const DB_FILE = 'leitor.db'
@@ -44,6 +44,15 @@ const MIGRATIONS: readonly string[] = [
     page INTEGER NOT NULL,
     created_at TEXT NOT NULL,
     PRIMARY KEY (owner, book_id, page)
+  );
+  `,
+  // Site-wide settings that are not the reader's (today only the keycap
+  // switch colour, see src/lib/keycap/switch-store.ts).
+  `
+  CREATE TABLE IF NOT EXISTS site_settings (
+    key TEXT PRIMARY KEY,
+    value TEXT NOT NULL,
+    updated_at TEXT NOT NULL
   );
   `,
 ]

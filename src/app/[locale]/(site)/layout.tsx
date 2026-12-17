@@ -1,4 +1,4 @@
-import { WhatsappFloatingButton } from '@/components/common'
+import { KeycapSound, WhatsappFloatingButton } from '@/components/common'
 import { Footer, Navigation } from '@/components/layout'
 import { PageIndex } from '@/components/layout/page-index'
 import { RouteTransition } from '@/components/layout/route-transition'
@@ -24,6 +24,7 @@ export default function SiteLayout({
         <PageIndex />
       </Suspense>
       <WhatsappFloatingButton />
+      <KeycapSound />
     </>
   )
 }

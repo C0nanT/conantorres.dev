@@ -12,9 +12,10 @@ export function LogoHorizontal({ className, isPressable = false }: Props) {
     <span
       role="img"
       aria-label={site.profile.displayName}
+      data-keycap={isPressable ? '' : undefined}
       className={cn(
         'group/logo flex items-center gap-3',
-        isPressable && 'group/press',
+        isPressable && 'group/press select-none [-webkit-touch-callout:none]',
         className
       )}
     >

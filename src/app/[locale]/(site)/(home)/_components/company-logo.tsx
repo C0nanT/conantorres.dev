@@ -20,7 +20,8 @@ export function CompanyLogo({ logo }: { logo: string }) {
     return (
       <span
         aria-hidden="true"
-        className="group/press relative block cursor-pointer select-none"
+        data-keycap=""
+        className="group/press relative block cursor-pointer select-none [-webkit-touch-callout:none]"
       >
         <Component
           className="size-6 object-contain [--press-depth:2px]"

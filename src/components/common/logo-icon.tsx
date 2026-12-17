@@ -20,6 +20,8 @@ export function LogoIcon({ className, isPressable = false }: Props) {
       alt={site.profile.displayName}
       width={512}
       height={512}
+      draggable={isPressable ? false : undefined}
+      data-keycap-icon={isPressable ? '' : undefined}
       className={cn('w-auto h-10', isPressable && PRESSABLE, className)}
     />
   )
