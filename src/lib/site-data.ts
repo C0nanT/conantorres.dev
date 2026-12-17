@@ -267,8 +267,13 @@ export interface Recommendation {
   profileUrl?: string
 }
 
+// Pins a certification to the top of /certificates; the key picks its label
+// (`certificates.highlights.<key>`) and icon.
+export type CertificationHighlight = 'graduation' | 'talk' | 'language'
+
 export interface Certification {
   id: string
+  highlight?: CertificationHighlight
   title: string
   issuer: string
   issuedAt: string

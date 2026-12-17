@@ -175,32 +175,27 @@
   "certificates": {
     "title": "Minhas certificações",
     "description": "Cursos, certificações e participações que compõem minha formação.",
-    "viewCredential": "Ver credencial",
-    "viewFile": "Ver comprovante",
     "viewCredentialLabel": "Ver credencial: {title}",
     "viewFileLabel": "Ver comprovante: {title}",
-    "technologies": "Tecnologias",
     "empty": "Nenhuma certificação disponível no momento.",
-    "noResults": "Nenhuma certificação com as tecnologias selecionadas.",
-    "filterBy": "Filtrar por tecnologia",
-    "clearFilters": "Limpar filtros",
-    "resultCount": "{count, plural, one {# certificação} other {# certificações}}",
-    "groups": {
-      "development": "Desenvolvimento",
-      "data": "Dados",
-      "infra": "Infra e DevOps",
-      "architecture": "Arquitetura",
-      "security": "Segurança",
-      "ai": "Inteligência artificial",
-      "career": "Formação e carreira",
-      "other": "Outros"
+    "stats": {
+      "label": "Resumo",
+      "certifications": "certificações",
+      "issuers": "instituições",
+      "period": "período",
+      "technologies": "tecnologias"
     },
-    "sort": {
-      "newest": "Mais recentes",
-      "oldest": "Mais antigas",
-      "title": "Título (A–Z)",
-      "technologies": "Mais tecnologias"
-    }
+    "highlightsTitle": "Destaques",
+    "highlights": {
+      "graduation": "Graduação",
+      "talk": "Palestra",
+      "language": "Idioma",
+      "latest": "Mais recente"
+    },
+    "issuersTitle": "Instituições",
+    "allIssuers": "Todas",
+    "listTitle": "Todas as certificações",
+    "resultCount": "{count, plural, one {# certificação} other {# certificações}}"
   },
   "metadata": {
     "home": {

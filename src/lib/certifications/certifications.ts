@@ -1,79 +1,58 @@
-import type { Certification } from '@/lib/site-data'
-
-export type CertificationSort = 'newest' | 'oldest' | 'title' | 'technologies'
-
-export const certificationSorts: CertificationSort[] = [
-  'newest',
-  'oldest',
-  'title',
-  'technologies',
-]
-
-function getTechnologies(certification: Certification): string[] {
-  return certification.technologies ?? []
-}
+import type { Certification, CertificationHighlight } from '@/lib/site-data'
 
 export function getAllTechnologies(list: Certification[]): string[] {
-  const unique = new Set(list.flatMap(getTechnologies))
+  const unique = new Set(list.flatMap((item) => item.technologies ?? []))
   return [...unique].sort((a, b) => a.localeCompare(b, 'pt-BR'))
-}
-
-// A certification matches when it has at least one selected technology.
-export function filterByTechnologies(
-  list: Certification[],
-  selected: string[]
-): Certification[] {
-  if (selected.length === 0) {
-    return list
-  }
-
-  return list.filter((certification) =>
-    getTechnologies(certification).some((tech) => selected.includes(tech))
-  )
 }
 
 // issuedAt is YYYY-MM, so it compares as a string. Array#sort is stable, so
 // ties keep the JSON order.
-const comparators: Record<
-  CertificationSort,
-  (a: Certification, b: Certification) => number
-> = {
-  newest: (a, b) => b.issuedAt.localeCompare(a.issuedAt),
-  oldest: (a, b) => a.issuedAt.localeCompare(b.issuedAt),
-  title: (a, b) => a.title.localeCompare(b.title, 'pt-BR'),
-  technologies: (a, b) =>
-    getTechnologies(b).length - getTechnologies(a).length ||
-    b.issuedAt.localeCompare(a.issuedAt),
+export function sortByNewest(list: Certification[]): Certification[] {
+  return [...list].sort((a, b) => b.issuedAt.localeCompare(a.issuedAt))
 }
 
-export function sortCertifications(
-  list: Certification[],
-  sort: CertificationSort
-): Certification[] {
-  return [...list].sort(comparators[sort])
+export interface IssuerCount {
+  issuer: string
+  count: number
 }
 
-export interface CertificationYearGroup {
-  year: string
-  items: Certification[]
-}
-
-// Groups consecutive items by issue year; input order is preserved.
-export function groupByYear(list: Certification[]): CertificationYearGroup[] {
-  const groups: CertificationYearGroup[] = []
-
-  for (const certification of list) {
-    const year = certification.issuedAt.slice(0, 4)
-    const last = groups.at(-1)
-
-    if (last?.year === year) {
-      last.items.push(certification)
-    } else {
-      groups.push({ year, items: [certification] })
-    }
+// Most certifications first; ties keep first-seen order.
+export function countByIssuer(list: Certification[]): IssuerCount[] {
+  const counts = new Map<string, number>()
+  for (const item of list) {
+    counts.set(item.issuer, (counts.get(item.issuer) ?? 0) + 1)
   }
+  return [...counts]
+    .map(([issuer, count]) => ({ issuer, count }))
+    .sort((a, b) => b.count - a.count)
+}
 
-  return groups
+export type HighlightKind = CertificationHighlight | 'latest'
+
+export interface CertificationHighlightItem {
+  kind: HighlightKind
+  certification: Certification
+}
+
+const HIGHLIGHT_ORDER: CertificationHighlight[] = [
+  'graduation',
+  'talk',
+  'language',
+]
+
+// The pinned ones from the data, in a fixed order, then the newest
+// certification that is not pinned, so the last card never goes stale.
+export function getHighlights(
+  list: Certification[]
+): CertificationHighlightItem[] {
+  const pinned = HIGHLIGHT_ORDER.flatMap((kind) => {
+    const certification = list.find((item) => item.highlight === kind)
+    return certification ? [{ kind, certification }] : []
+  })
+  const latest = sortByNewest(list).find((item) => !item.highlight)
+  return latest
+    ? [...pinned, { kind: 'latest', certification: latest }]
+    : pinned
 }
 
 const monthFormatter = new Intl.DateTimeFormat('pt-BR', {

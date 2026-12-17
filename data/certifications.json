@@ -39,6 +39,7 @@
     },
     {
       "id": "palestrante-encontro-tecnologia-defensorias-publicas-regiao-sul",
+      "highlight": "talk",
       "title": "Palestrante: 1° Encontro de Tecnologia das Defensorias Públicas da Região Sul",
       "issuer": "Defensoria Pública do Estado do Rio Grande do Sul",
       "issuedAt": "2026-08",
@@ -99,6 +100,7 @@
     },
     {
       "id": "ef-set-english-certificate-b1",
+      "highlight": "language",
       "title": "EF SET English Certificate 50/100 (B1 Intermediate)",
       "issuer": "EF SET",
       "issuedAt": "2025-11",
@@ -119,6 +121,7 @@
     },
     {
       "id": "uniasselvi-analise-e-desenvolvimento-de-sistemas",
+      "highlight": "graduation",
       "title": "Análise e Desenvolvimento de Sistemas",
       "issuer": "UNIASSELVI",
       "issuedAt": "2024-12",
