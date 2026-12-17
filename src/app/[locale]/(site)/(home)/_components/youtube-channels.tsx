@@ -10,9 +10,7 @@ import {
 import {
   formatChannelVideoCount,
   formatSubscribers,
-  formatViews,
   getLiveStatsByChannelId,
-  getLiveStatsByVideoId,
 } from '@/lib/youtube/live-stats'
 import { ExternalLink, Play, Youtube } from 'lucide-react'
 import Image from 'next/image'
@@ -20,10 +18,7 @@ import { FreshnessClock } from './freshness-clock'
 
 export async function YouTubeChannels() {
   const { recommendedChannels, recommendedVideos } = site.youtube
-  const [liveStats, channelStats] = await Promise.all([
-    getLiveStatsByVideoId(),
-    getLiveStatsByChannelId(),
-  ])
+  const channelStats = await getLiveStatsByChannelId()
 
   return (
     <section
@@ -53,9 +48,8 @@ export async function YouTubeChannels() {
             const video = recommendedVideos.find(
               (v) => v.channelId === channel.id
             )
-            const videoStats = video && liveStats.get(video.videoId)
             const stats = channelStats.get(channel.id)
-            const freshness = formatCardFreshness(videoStats, stats)
+            const freshness = formatCardFreshness(stats)
 
             return (
               <div
@@ -90,11 +84,9 @@ export async function YouTubeChannels() {
                       <p className="text-sm font-medium text-primary">
                         {video.title}
                       </p>
-                      {videoStats && (
-                        <p className="text-xs text-muted-foreground">
-                          {formatViews(videoStats)}
-                        </p>
-                      )}
+                      <p className="text-xs text-muted-foreground">
+                        {video.views} visualizações
+                      </p>
                     </div>
                   )}
                   <div>

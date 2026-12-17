@@ -1,21 +1,13 @@
 import { site } from '@/lib/site-data'
-import type {
-  RecommendedYouTubeChannel,
-  RecommendedYouTubeVideo,
-} from '@/lib/site-data'
+import type { RecommendedYouTubeChannel } from '@/lib/site-data'
 import { unstable_cache } from 'next/cache'
-import {
-  logFallbackUsed,
-  recordScrapeFailure,
-  recordScrapeSuccess,
-} from './stats-log'
-import type { StatsTarget } from './stats-log'
+import { logScrapeFailure, logScrapeSuccess } from './stats-log'
 
 const REVALIDATE_SECONDS = 60 * 60 * 24
 const FETCH_TIMEOUT_MS = 8000
-const VIEW_COUNT_PATTERN = /"viewCount":"(\d+)"/
-const SUBSCRIBERS_PATTERN = /"content":"(\d[^"]*?) (?:de )?inscritos"/
-const CHANNEL_VIDEO_COUNT_PATTERN = /"content":"(\d[\d.]*) víde(?:o|os)"/
+// The channel header reads "32,1 mil inscritos, 932 vídeos".
+const CHANNEL_STATS_PATTERN =
+  /"accessibilityLabel":"(\d[^"]*?) (?:de )?inscritos, (\d[\d.]*) víde(?:o|os)"/
 const COMPACT_MULTIPLIERS: Record<string, number> = {
   mil: 1e3,
   mi: 1e6,
@@ -23,17 +15,14 @@ const COMPACT_MULTIPLIERS: Record<string, number> = {
   milhões: 1e6,
 }
 
-export type LiveVideoStats =
-  | { isFallback: false; views: number; fetchedAt: number }
-  | { isFallback: true; views: string }
+type ChannelStats = {
+  subscribers: number
+  videoCount: number
+  fetchedAt: number
+}
 
 export type LiveChannelStats =
-  | {
-      isFallback: false
-      subscribers: number
-      videoCount: number
-      fetchedAt: number
-    }
+  | ({ isFallback: false } & ChannelStats)
   | { isFallback: true; subscribers: string; videoCount: string }
 
 const compactFormatter = new Intl.NumberFormat('pt-BR', {
@@ -67,107 +56,58 @@ function parseCompactCount(text: string) {
   return Math.round(value * multiplier)
 }
 
-async function scrapeVideoViews(videoId: string) {
-  const html = await fetchPageText(
-    `https://www.youtube.com/watch?v=${encodeURIComponent(videoId)}`
-  )
-  const match = VIEW_COUNT_PATTERN.exec(html)
-  if (!match?.[1]) {
-    throw new Error('viewCount não encontrado')
-  }
-  return Number(match[1])
-}
-
 async function scrapeChannelStats(channelUrl: string) {
   const html = await fetchPageText(channelUrl)
-  const subscribersMatch = SUBSCRIBERS_PATTERN.exec(html)
-  if (!subscribersMatch?.[1]) {
+  const match = CHANNEL_STATS_PATTERN.exec(html)
+  if (!(match?.[1] && match[2])) {
     throw new Error('inscritos não encontrado')
   }
-  const videoCountMatch = CHANNEL_VIDEO_COUNT_PATTERN.exec(html)
-  if (!videoCountMatch?.[1]) {
-    throw new Error('quantidade de vídeos não encontrada')
-  }
   return {
-    subscribers: parseCompactCount(subscribersMatch[1]),
-    videoCount: parseCompactCount(videoCountMatch[1]),
+    subscribers: parseCompactCount(match[1]),
+    videoCount: parseCompactCount(match[2]),
   }
 }
 
-async function trackScrape<T>(target: StatsTarget, scrape: () => Promise<T>) {
-  try {
-    const result = await scrape()
-    recordScrapeSuccess(target)
-    return result
-  } catch (error) {
-    recordScrapeFailure(target, error)
-    throw error
-  }
-}
+// Last good numbers per channel. In memory only: resets on restart.
+const lastStats = new Map<string, ChannelStats>()
 
-// Throwing inside the cached function makes Next keep the previous entry.
-function getCachedVideoViews(videoId: string) {
-  return unstable_cache(
-    async () => ({
-      views: await trackScrape({ type: 'video', id: videoId }, () =>
-        scrapeVideoViews(videoId)
-      ),
-      fetchedAt: Date.now(),
-    }),
-    ['youtube-live-stats', 'video-views', videoId],
-    { revalidate: REVALIDATE_SECONDS }
-  )()
-}
-
+// Never throws inside the cache: a failure is cached like a success, so each
+// channel is fetched at most once per revalidate window (YouTube answers 429
+// to repeated requests).
 function getCachedChannelStats(channel: RecommendedYouTubeChannel) {
   return unstable_cache(
-    async () => ({
-      ...(await trackScrape({ type: 'channel', id: channel.id }, () =>
-        scrapeChannelStats(channel.url)
-      )),
-      fetchedAt: Date.now(),
-    }),
+    async () => {
+      try {
+        const stats = {
+          ...(await scrapeChannelStats(channel.url)),
+          fetchedAt: Date.now(),
+        }
+        lastStats.set(channel.id, stats)
+        logScrapeSuccess(channel.id)
+        return stats
+      } catch (error) {
+        const previous = lastStats.get(channel.id) ?? null
+        logScrapeFailure(channel.id, error, previous === null)
+        return previous
+      }
+    },
     ['youtube-live-stats', 'channel-stats', channel.id, channel.url],
     { revalidate: REVALIDATE_SECONDS }
   )()
 }
 
-async function getLiveVideoStats(
-  video: RecommendedYouTubeVideo
-): Promise<LiveVideoStats> {
-  try {
-    const { views, fetchedAt } = await getCachedVideoViews(video.videoId)
-    return { isFallback: false, views, fetchedAt }
-  } catch (error) {
-    logFallbackUsed({ type: 'video', id: video.videoId }, error)
-    return { isFallback: true, views: video.views }
-  }
-}
-
 async function getLiveChannelStats(
   channel: RecommendedYouTubeChannel
 ): Promise<LiveChannelStats> {
-  try {
-    const { subscribers, videoCount, fetchedAt } =
-      await getCachedChannelStats(channel)
-    return { isFallback: false, subscribers, videoCount, fetchedAt }
-  } catch (error) {
-    logFallbackUsed({ type: 'channel', id: channel.id }, error)
-    return {
-      isFallback: true,
-      subscribers: channel.subscribers,
-      videoCount: channel.videoCount,
-    }
+  const stats = await getCachedChannelStats(channel)
+  if (stats) {
+    return { isFallback: false, ...stats }
   }
-}
-
-export async function getLiveStatsByVideoId() {
-  const entries = await Promise.all(
-    site.youtube.recommendedVideos.map(
-      async (video) => [video.videoId, await getLiveVideoStats(video)] as const
-    )
-  )
-  return new Map(entries)
+  return {
+    isFallback: true,
+    subscribers: channel.subscribers,
+    videoCount: channel.videoCount,
+  }
 }
 
 export async function getLiveStatsByChannelId() {
@@ -183,10 +123,6 @@ export async function getLiveStatsByChannelId() {
 // Fallback values are data/site strings, already formatted for display.
 function formatCount(value: number | string) {
   return typeof value === 'string' ? value : compactFormatter.format(value)
-}
-
-export function formatViews(stats: LiveVideoStats) {
-  return `${formatCount(stats.views)} visualizações`
 }
 
 export function formatSubscribers(stats: LiveChannelStats) {

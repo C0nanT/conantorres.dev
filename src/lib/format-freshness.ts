@@ -1,4 +1,4 @@
-import type { LiveChannelStats, LiveVideoStats } from '@/lib/youtube/live-stats'
+import type { LiveChannelStats } from '@/lib/youtube/live-stats'
 
 const FALLBACK_TEXT = 'Valor aproximado — ainda não foi possível atualizar'
 
@@ -21,7 +21,7 @@ function formatBrasiliaDate(epochMs: number) {
 
 // Card date is the oldest fetched-at; any fallback number makes it approximate.
 export function formatCardFreshness(
-  ...stats: (LiveVideoStats | LiveChannelStats | undefined)[]
+  ...stats: (LiveChannelStats | undefined)[]
 ) {
   const fetchedAts: number[] = []
   for (const item of stats) {
