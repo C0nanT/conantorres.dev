@@ -44,22 +44,21 @@ const socialLinks = getSocialLinksForNav().map((link) => ({
   icon: getSocialIcon(link.name),
 }))
 
+// The header lists pages only: an href with `#` is a section of the home page
+const headerPages = siteNavigation.filter((item) => !item.href.includes('#'))
+
 export function Navigation() {
   const [isOpen, setIsOpen] = useState(false)
   const pathname = usePathname()
   const t = useTranslations()
 
-  const navigationItems = siteNavigation.map((item) => ({
+  const navigationItems = headerPages.map((item) => ({
     name: t(`navigation.${item.key}`),
     href: item.href,
     icon: navigationIcons[item.key],
   }))
 
   const isActive = (href: string) => {
-    if (href.includes('#')) {
-      return false
-    }
-
     if (href === '/') {
       return pathname === '/'
     }

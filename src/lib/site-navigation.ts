@@ -1,6 +1,7 @@
-// Single list of site pages. Header, mobile menu and footer read it, so a
+// Single list of site destinations. Header, mobile menu and footer read it, so a
 // destination changes in one place. An href with `#` points at a section of
-// another page, so it never counts as the active page. `key` is the `navigation` message key.
+// another page: the footer shows it, the header and mobile menu leave it out.
+// `key` is the `navigation` message key.
 export const siteNavigation = [
   { key: 'home', href: '/' },
   { key: 'about', href: '/about' },
