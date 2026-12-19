@@ -101,6 +101,9 @@ async function getLiveChannelStats(
 ): Promise<LiveChannelStats> {
   const stats = await getCachedChannelStats(channel)
   if (stats) {
+    // A cache hit after a restart still counts as the last good value, so a
+    // failed revalidation does not replace it with the data/site one.
+    lastStats.set(channel.id, stats)
     return { isFallback: false, ...stats }
   }
   return {
