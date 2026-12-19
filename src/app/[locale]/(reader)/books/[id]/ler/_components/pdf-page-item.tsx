@@ -103,7 +103,7 @@ export const PdfPageItem = memo(function PdfPageItem({
     <div
       ref={ref}
       data-reader-page={pageNumber}
-      className="group/page relative overflow-hidden bg-white shadow-md"
+      className="group/page relative overflow-hidden bg-white shadow-md [color-scheme:light]"
       style={{ width, height }}
     >
       {isRendered && (

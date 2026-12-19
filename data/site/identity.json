@@ -29,15 +29,14 @@
     },
     "stats": {
       "certifications": "28",
-      "yearsExperience": "6+",
-      "freelances": "7"
+      "yearsExperience": "6+"
     },
     "images": {
       "avatar": "/profile-id-sem-fundo-2.webp",
-      "hero": "/profile-hero.webp",
+      "hero": "/profile-hero-recortada.webp",
       "profile": "/profile-id-sem-fundo-2.webp",
       "about": "/profile-id-sem-fundo-2.webp",
-      "og": "/og-image.png",
+      "og": "/og-image-oficina.png",
       "logo": "/profile-id-sem-fundo-2.webp"
     },
     "knowsAbout": [

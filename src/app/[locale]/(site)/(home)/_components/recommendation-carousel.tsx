@@ -107,8 +107,8 @@ export function RecommendationCarousel({
                 className={cn(
                   'relative flex shrink-0 items-center gap-3 rounded-lg border bg-background px-3 py-2 text-left transition-[transform,opacity,border-color] duration-300 ease-out focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring motion-reduce:transition-none',
                   isSelected
-                    ? 'border-primary/40'
-                    : 'scale-90 border-transparent opacity-50'
+                    ? 'border-detail/60'
+                    : 'scale-90 border-transparent opacity-75'
                 )}
               >
                 <RecommendationAvatar person={item} size="sm" />

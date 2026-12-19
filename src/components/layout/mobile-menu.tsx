@@ -1,7 +1,7 @@
 'use client'
 
 import { Link } from '@/lib/navigation'
-import { getContactEmail, site } from '@/lib/site-data'
+import { getContactEmail, getWhatsAppUrl } from '@/lib/site-data'
 import { cn } from '@/lib/styling'
 import { useTranslations } from 'next-intl'
 import { useEffect, useState } from 'react'
@@ -16,11 +16,10 @@ interface MobileMenuProps {
   onClose: () => void
 }
 
-const WHATSAPP_URL = `https://wa.me/${site.contact.whatsapp}`
 const MAIL_URL = `mailto:${getContactEmail()}`
 
 const ICON_LINK_CLASS =
-  'flex h-10 w-10 items-center justify-center rounded-2xl border border-border/40'
+  'flex h-11 w-11 items-center justify-center rounded-2xl border border-border/40'
 
 export function MobileMenu({ items, socials, onClose }: MobileMenuProps) {
   const t = useTranslations('navigation')
@@ -43,19 +42,19 @@ export function MobileMenu({ items, socials, onClose }: MobileMenuProps) {
   }, [onClose])
 
   return (
-    <div className="md:hidden absolute inset-x-0 top-full z-50">
+    <div className="pointer-events-auto md:hidden absolute inset-x-0 top-full z-50">
       <button
         type="button"
         aria-label={t('closeMenu')}
         onClick={onClose}
         className={cn(
-          'fixed inset-0 top-[73px] bg-background/60 backdrop-blur-sm transition-opacity duration-300 motion-reduce:transition-none',
+          'fixed inset-0 top-[72px] bg-background/60 backdrop-blur-sm transition-opacity duration-300 motion-reduce:transition-none',
           isEntered ? 'opacity-100' : 'opacity-0'
         )}
       />
       <div
         className={cn(
-          'relative mx-3 mt-2 origin-top rounded-3xl border border-border/40 bg-card p-2 shadow-xl transition-all duration-300 ease-out motion-reduce:transition-none',
+          'relative mx-auto mt-0 max-w-md origin-top rounded-3xl border border-border/40 bg-card p-2 shadow-xl transition-all duration-300 ease-out motion-reduce:transition-none',
           isEntered
             ? 'translate-y-0 scale-100 opacity-100'
             : '-translate-y-2 scale-95 opacity-0'
@@ -68,9 +67,9 @@ export function MobileMenu({ items, socials, onClose }: MobileMenuProps) {
               href={item.href}
               onClick={onClose}
               className={cn(
-                'flex items-center gap-3 rounded-2xl px-3 py-3 transition-colors',
+                'flex min-h-11 items-center gap-3 rounded-2xl px-3 py-3 transition-colors',
                 item.isActive
-                  ? 'bg-primary/10 font-semibold text-primary'
+                  ? 'bg-detail/15 font-semibold text-detail'
                   : 'text-muted-foreground hover:bg-muted/50'
               )}
             >
@@ -99,10 +98,10 @@ export function MobileMenu({ items, socials, onClose }: MobileMenuProps) {
             </a>
           </div>
           <a
-            href={WHATSAPP_URL}
+            href={getWhatsAppUrl()}
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center justify-center gap-2 rounded-2xl bg-primary px-3 py-2.5 text-sm font-medium text-primary-foreground"
+            className="flex items-center justify-center gap-2 min-h-11 rounded-2xl bg-primary px-3 py-2.5 text-sm font-medium text-primary-foreground"
           >
             <RiWhatsappLine className="h-4 w-4" />
             {t('chat')}

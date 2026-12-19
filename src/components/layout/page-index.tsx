@@ -6,8 +6,8 @@ import { useEffect, useState } from 'react'
 
 type Item = { id: string; label: string }
 
-// Matches the sticky header (h-16 + border) plus breathing room.
-const HEADER_OFFSET = 80
+// Matches the floating capsule (72 px band) plus breathing room.
+const HEADER_OFFSET = 88
 
 // Sections opt in with `id` + `data-toc="Label"`. The list is read from the
 // DOM after each route change (the route transition mounts the page late).
@@ -98,7 +98,7 @@ export function PageIndex() {
       aria-label="Nesta página"
       className="-translate-y-1/2 fixed top-1/2 left-[47px] z-40 hidden w-44 2xl:block"
     >
-      <p className="mb-3 pl-3 font-mono text-[10px] text-muted-foreground/70 uppercase tracking-[0.2em]">
+      <p className="mb-3 pl-3 font-mono text-[10px] text-muted-foreground uppercase tracking-[0.2em]">
         Nesta página
       </p>
       <ul className="flex flex-col border-border border-l">
@@ -106,7 +106,7 @@ export function PageIndex() {
           <li key={item.id} className="relative">
             <span
               className={cn(
-                '-left-px absolute inset-y-1 w-0.5 rounded-full bg-primary transition-opacity duration-300 motion-reduce:transition-none',
+                '-left-px absolute inset-y-1 w-0.5 rounded-full bg-detail transition-opacity duration-300 motion-reduce:transition-none',
                 i === active ? 'opacity-100' : 'opacity-0'
               )}
             />
@@ -121,7 +121,7 @@ export function PageIndex() {
                   : 'text-muted-foreground'
               )}
             >
-              <span className="font-mono text-[10px] text-muted-foreground/60 tabular-nums">
+              <span className="font-mono text-[10px] text-muted-foreground tabular-nums">
                 {String(i + 1).padStart(2, '0')}
               </span>
               {item.label}

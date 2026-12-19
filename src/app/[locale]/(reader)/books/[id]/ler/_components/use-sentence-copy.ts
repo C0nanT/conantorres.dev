@@ -8,7 +8,7 @@ import { toast } from 'sonner'
 const HIGHLIGHT_NAME = 'reader-sentence-copy'
 // Injected at runtime instead of living in globals.css: Turbopack's CSS
 // parser (lightningcss) rejects `::highlight()` and fails `pnpm dev`.
-// PDF pages stay white in both themes, so the colour is the light primary.
+// PDF pages stay white, so the colour is the gold of the palette at 50%.
 // A copy is confirmed by the sentence turning green, with no hover colour
 // under it, and a small "Copiado" badge at the pointer, both for COPIED_MS.
 const COPIED_NAME = 'reader-sentence-copied'
@@ -16,7 +16,7 @@ const COPIED_MS = 1200
 const BADGE_CLASS =
   'pointer-events-none fixed z-50 flex items-center gap-1 rounded-full bg-emerald-600 px-2.5 py-1 font-medium text-white text-xs shadow-lg'
 const HIGHLIGHT_CSS = [
-  `::highlight(${HIGHLIGHT_NAME}) { background-color: hsl(14 48% 43% / 0.3); }`,
+  `::highlight(${HIGHLIGHT_NAME}) { background-color: hsl(38 61% 56% / 0.5); }`,
   `::highlight(${COPIED_NAME}) { background-color: hsl(142 70% 40% / 0.55); }`,
 ].join('\n')
 const HIGHLIGHT_STYLE_ID = 'reader-sentence-copy-style'

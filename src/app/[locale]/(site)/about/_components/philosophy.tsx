@@ -47,8 +47,8 @@ export function Philosophy() {
               <Card key={value.title} className="tech-card group">
                 <CardContent className="p-6 space-y-4">
                   <div className="flex items-start space-x-4">
-                    <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-primary/10 flex-shrink-0 transition-[transform,background-color] duration-300 group-hover:bg-primary/20 motion-safe:group-hover:-rotate-6 motion-safe:group-hover:scale-110">
-                      <Icon className="h-6 w-6 text-primary" />
+                    <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-detail/10 flex-shrink-0 transition-[transform,background-color] duration-300 group-hover:bg-detail/20 motion-safe:group-hover:-rotate-6 motion-safe:group-hover:scale-110">
+                      <Icon className="h-6 w-6 text-detail" />
                     </div>
                     <div className="space-y-2">
                       <h3 className="font-bold text-lg">{value.title}</h3>
@@ -58,9 +58,9 @@ export function Philosophy() {
                     </div>
                   </div>
 
-                  <div className="border-l-4 border-primary/20 pl-4 bg-primary/5 p-3 rounded-r-lg">
+                  <div className="border-l-4 border-detail/20 pl-4 bg-detail/5 p-3 rounded-r-lg">
                     <div className="flex items-start space-x-2">
-                      <Quote className="h-4 w-4 text-primary flex-shrink-0 mt-0.5" />
+                      <Quote className="h-4 w-4 text-detail flex-shrink-0 mt-0.5" />
                       <p className="text-sm italic text-muted-foreground">
                         {value.quote}
                       </p>

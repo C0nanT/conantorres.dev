@@ -19,7 +19,7 @@ function BookCover({ book }: { book: RecommendedBook }) {
         aria-hidden={true}
         className={cn(
           'flex h-32 w-24 flex-col sm:h-48 sm:w-36 justify-end rounded-md border border-border/40 bg-muted p-3 shadow-inner',
-          book.status === 'to-read' && 'opacity-50'
+          book.status === 'to-read' && 'opacity-80'
         )}
       >
         <span className="line-clamp-3 text-sm font-bold leading-tight text-muted-foreground">
@@ -33,7 +33,7 @@ function BookCover({ book }: { book: RecommendedBook }) {
     <div
       className={cn(
         'relative aspect-[3/4] w-24 overflow-hidden sm:w-36 rounded-md border border-border/40 shadow-md transition-[transform,box-shadow] duration-300 ease-out motion-safe:group-hover:-translate-y-1 motion-safe:group-hover:-rotate-1 group-hover:shadow-xl',
-        book.status === 'to-read' && 'opacity-50'
+        book.status === 'to-read' && 'opacity-80'
       )}
     >
       <Image

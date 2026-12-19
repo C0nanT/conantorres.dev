@@ -13,7 +13,7 @@ export async function StudyingSection() {
     <section
       id="como-estou-estudando"
       data-toc="Como estou estudando"
-      className="section-tone scroll-mt-20 py-16 lg:py-24"
+      className="section-tone py-16 lg:py-24"
     >
       <div className="mx-auto grid max-w-6xl grid-cols-1 gap-12 px-4 lg:grid-cols-[1fr_2fr] lg:gap-20">
         <div className="space-y-6 max-sm:text-center lg:sticky lg:top-24 lg:self-start">
@@ -28,7 +28,7 @@ export async function StudyingSection() {
           {book && (
             <article className="grid gap-6 max-sm:justify-items-center max-sm:text-center">
               <div className="space-y-3">
-                <p className="flex items-center gap-2 max-sm:justify-center text-xs font-semibold uppercase tracking-widest text-primary">
+                <p className="flex items-center gap-2 max-sm:justify-center text-xs font-semibold uppercase tracking-widest text-detail">
                   <BookOpen aria-hidden="true" className="h-4 w-4" />
                   {t('reading')}
                 </p>
@@ -50,7 +50,7 @@ export async function StudyingSection() {
           <hr className="border-border" />
 
           <article className="space-y-3 max-sm:text-center">
-            <p className="flex items-center gap-2 max-sm:justify-center text-xs font-semibold uppercase tracking-widest text-primary">
+            <p className="flex items-center gap-2 max-sm:justify-center text-xs font-semibold uppercase tracking-widest text-detail">
               <Hammer aria-hidden="true" className="h-4 w-4" />
               {t('building')} · {project.status}
             </p>
@@ -58,7 +58,7 @@ export async function StudyingSection() {
             <p className="max-w-xl text-lg text-muted-foreground max-sm:mx-auto">
               {project.description}
             </p>
-            <p className="max-w-xl border-l-4 border-primary/30 pl-4 italic text-muted-foreground max-sm:mx-auto max-sm:border-l-0 max-sm:pl-0">
+            <p className="max-w-xl border-l-4 border-detail/30 pl-4 italic text-muted-foreground max-sm:mx-auto max-sm:border-l-0 max-sm:pl-0">
               {project.noAi}
             </p>
             <Button asChild={true} size="sm">
@@ -72,7 +72,7 @@ export async function StudyingSection() {
           <hr className="border-border" />
 
           <article className="space-y-3 max-sm:text-center">
-            <p className="flex items-center gap-2 max-sm:justify-center text-xs font-semibold uppercase tracking-widest text-primary">
+            <p className="flex items-center gap-2 max-sm:justify-center text-xs font-semibold uppercase tracking-widest text-detail">
               <svg aria-hidden="true" viewBox="0 0 28 20" className="h-3 w-4">
                 <rect width="28" height="20" rx="5" fill="#FF0000" />
                 <path d="M11 6l7 4-7 4z" fill="#fff" />

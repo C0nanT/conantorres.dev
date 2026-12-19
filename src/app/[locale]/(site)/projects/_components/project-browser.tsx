@@ -46,7 +46,14 @@ function ProjectDetail({ project }: { project: Project }) {
           {project.language && (
             <Badge variant="secondary">{project.language}</Badge>
           )}
+          {project.status === 'em-andamento-estudo' && (
+            <Badge variant="outline">{t('studyStatus')}</Badge>
+          )}
         </div>
+
+        {project.status === 'em-andamento-estudo' && (
+          <p className="text-sm text-muted-foreground">{t('studyNote')}</p>
+        )}
 
         {project.description && (
           <p className="text-muted-foreground">{project.description}</p>
@@ -114,7 +121,7 @@ export function ProjectBrowser({ projects }: { projects: Project[] }) {
                 'w-full whitespace-nowrap rounded-md px-3 py-2 text-left text-sm transition-colors motion-reduce:transition-none',
                 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
                 project.name === selectedName
-                  ? 'bg-primary text-primary-foreground'
+                  ? 'bg-detail text-detail-foreground'
                   : 'hover:bg-muted'
               )}
             >

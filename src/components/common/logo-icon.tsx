@@ -11,12 +11,12 @@ interface Props {
 
 // sinks down and slightly left (the icon leans right), onto its own shadow
 const PRESSABLE =
-  '[--press-depth:4px] drop-shadow-[-1px_var(--press-depth)_0_hsl(var(--foreground)/0.25)] transition-[transform,filter] duration-100 ease-out group-active/press:-translate-x-px group-active/press:translate-y-[var(--press-depth)] group-active/press:drop-shadow-[0_0_0_hsl(var(--foreground)/0.25)] motion-reduce:transition-none'
+  '[--press-depth:4px] drop-shadow-[-1px_var(--press-depth)_0_rgb(0_0_0/0.55)] transition-[transform,filter] duration-100 ease-out group-active/press:-translate-x-px group-active/press:translate-y-[var(--press-depth)] group-active/press:drop-shadow-[0_0_0_rgb(0_0_0/0.55)] motion-reduce:transition-none'
 
 export function LogoIcon({ className, isPressable = false }: Props) {
   return (
     <Image
-      src="/android-chrome-512x512.png"
+      src="/logo-key.png"
       alt={site.profile.displayName}
       width={512}
       height={512}

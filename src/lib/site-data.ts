@@ -66,6 +66,9 @@ export interface RecommendedBook {
   readable?: boolean
 }
 
+/** `em-andamento-estudo`: projeto pessoal de estudo, ainda em desenvolvimento */
+export type ProjectStatus = 'em-andamento-estudo'
+
 export interface ProjectEntry {
   /** GitHub repository name, must exist in `data/github-repos.json` */
   repo: string
@@ -75,6 +78,25 @@ export interface ProjectEntry {
   stack?: string[]
   /** Optional image path under `public/projects/`, e.g. `/projects/x.png` */
   image?: string
+  /** Shows a visible badge and a note on the card; absent means none */
+  status?: ProjectStatus
+}
+
+export interface ProductionProject {
+  id: string
+  name: string
+  /** Where it runs or for whom, e.g. the organisation */
+  context: string
+  /** What Conan did and the result; no job title */
+  text: string
+  /** Hidden when absent */
+  stack?: string[]
+  /** Public or authorised screenshot under `public/projects/`; absent shows the "Imagem em breve" tape */
+  image?: string
+  /** Public address; the card links to it only when present */
+  url?: string
+  /** The larger card */
+  featured?: boolean
 }
 
 export interface Experience {
@@ -87,11 +109,8 @@ export interface Experience {
   // caminho em public/ (ex.: /companies/defensoria.png) ou o nome de um logo
   // em componente (ex.: logo-icon, ver company-logo.tsx); sem ele, só o nome
   logo?: string
-  // cor (ex.: #fff) de um brilho em círculo atrás do logo: forte no centro,
-  // some por completo nas bordas; sem ela, o logo fica sem fundo
-  logoGlow?: string
-  // cor sólida (ex.: #e30613) do texto do nome da empresa; sem ela, usa a
-  // cor padrão do título
+  // cor sólida (ex.: #6fcf97) do texto do nome da empresa, clara o bastante
+  // para ler no fundo escuro; sem ela, usa a cor padrão do título
   companyColor?: string
   level?: string
   role: string
@@ -138,7 +157,6 @@ export interface SiteData {
     stats: {
       certifications: string
       yearsExperience: string
-      freelances: string
     }
     images: {
       avatar: string
@@ -156,9 +174,9 @@ export interface SiteData {
     hero: {
       description: string
       highlights: {
-        architecture: string
+        problem: string
+        decisions: string
         people: string
-        ai: string
         learning: string
       }
     }
@@ -192,6 +210,8 @@ export interface SiteData {
     recommendedVideos: RecommendedYouTubeVideo[]
   }
   projects: {
+    /** Web projects in production, shown on the home page */
+    production: ProductionProject[]
     featured: ProjectEntry[]
   }
   books: {
@@ -274,6 +294,8 @@ export type CertificationHighlight = 'graduation' | 'talk' | 'language'
 export interface Certification {
   id: string
   highlight?: CertificationHighlight
+  /** 1-based slot in the home page's "studies and certificates" section */
+  homeOrder?: number
   title: string
   issuer: string
   issuedAt: string
@@ -310,6 +332,10 @@ export function getSiteUrl(): string {
 
 export function getContactEmail(): string {
   return site.contact.email
+}
+
+export function getWhatsAppUrl(): string {
+  return `https://wa.me/${site.contact.whatsapp}`
 }
 
 export function getSocialLinksForNav(): Array<{

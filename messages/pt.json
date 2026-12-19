@@ -8,7 +8,40 @@
     "socialMedia": "Redes Sociais",
     "closeMenu": "Fechar menu",
     "email": "E-mail",
-    "chat": "Conversar"
+    "chat": "Conversar",
+    "sections": {
+      "experience": "Experiências",
+      "projects": "Projetos web em produção",
+      "recommendations": "Recomendações",
+      "studies": "Estudos e certificados",
+      "youtube": "YouTube"
+    }
+  },
+  "search": {
+    "open": "Abrir busca rápida",
+    "title": "Busca rápida",
+    "label": "Buscar páginas, seções e ações",
+    "placeholder": "Para onde você quer ir?",
+    "close": "Fechar busca",
+    "empty": "Nada encontrado para “{query}”.",
+    "results": "{count, plural, one {# resultado} other {# resultados}}",
+    "groups": {
+      "pages": "Páginas",
+      "sections": "Seções",
+      "actions": "Ações"
+    },
+    "actions": {
+      "copyEmail": "Copiar e-mail",
+      "whatsapp": "Abrir WhatsApp",
+      "linkedin": "Abrir LinkedIn",
+      "github": "Abrir GitHub"
+    },
+    "emailCopied": "E-mail copiado!",
+    "emailCopyFailed": "Não foi possível copiar o e-mail",
+    "hint": "Ctrl K"
+  },
+  "highlightQuote": {
+    "text": "O problema define a arquitetura, a arquitetura orienta a tecnologia."
   },
   "experience": {
     "titlePrefix": "Minhas",
@@ -116,8 +149,7 @@
       "projects": "Projetos Favoritos",
       "certifications": "Certificações",
       "experience": "Anos de Experiência",
-      "freelances": "Projetos Freelance",
-      "maintenance": "Em manutenção"
+      "production": "Projetos em produção"
     },
     "cta": {
       "recommendations": "Ver Recomendações",
@@ -128,11 +160,15 @@
     "hobbiesTitle": "Fora do trabalho",
     "dayTitle": "Um dia comum"
   },
-  "studyingTeaser": {
-    "eyebrow": "Agora",
+  "studyCerts": {
+    "toc": "Estudos",
     "title": "Como estou estudando",
-    "text": "Golang, microsserviços e arquitetura distribuída: o que leio, o que construo e como me mantenho atualizado.",
-    "button": "Ver como estudo"
+    "studyingTitle": "Estudando agora",
+    "reading": "Lendo",
+    "building": "Em andamento",
+    "aboutLink": "Ver como estudo",
+    "certificatesTitle": "Certificados",
+    "viewAll": "Ver todos"
   },
   "studying": {
     "titleLead": "Como estou",
@@ -170,7 +206,9 @@
     "stack": "Tecnologias",
     "codeLabel": "Código de {name} no GitHub",
     "demoLabel": "Demo de {name}",
-    "empty": "Nenhum projeto disponível no momento."
+    "empty": "Nenhum projeto disponível no momento.",
+    "studyStatus": "Em andamento",
+    "studyNote": "Projeto pessoal de estudo, ainda em desenvolvimento."
   },
   "certificates": {
     "title": "Minhas certificações",
@@ -215,7 +253,6 @@
         "defensoria pública",
         "tecnologia no setor público",
         "carreira tech",
-        "claude code",
         "programador brasileiro"
       ]
     },
@@ -268,6 +305,12 @@
         "credenciais"
       ]
     }
+  },
+  "productionProjects": {
+    "toc": "Projetos",
+    "title": "Projetos web em produção",
+    "open": "Abrir o sistema",
+    "missingImage": "Imagem em breve"
   },
   "maintenance": {
     "title": "Página em manutenção",

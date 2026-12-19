@@ -5,8 +5,7 @@
       "sector": "Setor público",
       "about": "Garante assistência jurídica gratuita a quem não pode pagar advogado em SC.",
       "logo": "/companies/defensoria.png",
-      "logoGlow": "#FFF",
-      "companyColor": "#01443A",
+      "companyColor": "#6FCF97",
       "level": "SR → TL",
       "role": "Tech Lead | Desenvolvedor Sênior Full Stack",
       "period": "Mar 2026 - Atual",
@@ -38,8 +37,7 @@
       "about": "Desenvolve produtos SaaS, a maioria ERPs de gestão empresarial.",
       "role": "Desenvolvedor Full Stack",
       "logo": "/companies/fivelabs.png",
-      "logoGlow": "#FFF",
-      "companyColor": "#E40C8B",
+      "companyColor": "#F764B6",
       "period": "Mai 2025 - Fev 2026",
       "highlights": [
         "Desenvolvimento de sistemas de gestão empresarial, do planejamento à produção.",
@@ -62,20 +60,19 @@
       "sector": "Software house · Pet",
       "about": "ERP para pet shops, hotéis, veterinários, banho e tosa e criadores.",
       "role": "Desenvolvedor Full Stack",
-      "logoGlow": "#FFF",
       "logo": "/companies/sistemapet.png",
       "companyColor": "#1ABC9C",
       "period": "Set 2023 - Abr 2025",
       "highlights": [
         "Promovido de estagiário a pleno, com ownership de ponta a ponta: dos requisitos à entrega em produção.",
-        "Entreguei um chatbot com IA sobre a base de conhecimento da empresa e um app mobile multiplataforma.",
-        "Automação de processos de negócio e integrações com parceiros.",
-        "Evolução dos ERPs web e mobile e mentoria de estagiários."
+        "Desenvolvi por completo o app SistemaPET Criadores, para Android e iOS: vendas mais de 25% maiores já no primeiro mês.",
+        "Criei um chatbot com IA sobre a base de conhecimento da empresa, automatizei processos de negócio e integrei parceiros.",
+        "Evoluí os ERPs web e mobile, entre eles o Gestão, com mais de 750 clientes, e orientei 2 estagiários."
       ],
       "details": [
         "Entrei como estagiário e fui promovido a júnior e depois a pleno, com responsabilidade de ponta a ponta: requisitos de negócio, design, implementação e entrega em produção.",
         "Desenvolvi por completo o app SistemaPET Criadores, para Android e iOS, com Laravel, MySQL e React Native; as vendas cresceram mais de 25% já no primeiro mês após o lançamento.",
-        "Criei um chatbot com IA em Python, usando a API da OpenAI e RAG sobre a base de conhecimento da empresa, integrado ao suporte via WhatsApp; ainda em implantação, já respondia cerca de 10% dos mais de 50 atendimentos diários e fazia a triagem inicial.",
+        "Criei um chatbot com IA em Python, usando a API da OpenAI e RAG sobre a base de conhecimento da empresa, integrado ao suporte via WhatsApp; ainda em implantação, já respondia cerca de 10% dos mais de 100 atendimentos diários e fazia a triagem inicial.",
         "Mantive e evoluí os ERPs web e mobile da empresa (Gestão, com mais de 750 clientes, Criadores, BuscaFilhote e UKCB), com foco em qualidade, escalabilidade e performance.",
         "Automatizei processos contratuais, gestão de documentos e rotinas financeiras, e integrei o sistema a parceiros: promoções automatizadas entre varejo e indústria, processamento de dados com IA e comunicação via API do WhatsApp.",
         "Escrevi testes automatizados para dar mais confiabilidade às aplicações e reduzir falhas em produção.",
@@ -91,15 +88,13 @@
       "role": "Desenvolvedor de software",
       "period": "Jan 2020 - Dez 2023",
       "highlights": [
-        "Soluções web sob medida para pequenos negócios, da concepção ao deploy.",
-        "Landing pages focadas em performance e conversão.",
-        "Produtos SaaS próprios, construídos do zero até a produção."
+        "Meus primeiros projetos como desenvolvedor, feitos sob demanda para terceiros.",
+        "Sites e sistemas web sob medida para pequenos negócios, da concepção ao deploy."
       ],
       "details": [
-        "Entreguei soluções web completas, do front-end ao back-end, para pequenos negócios, com PHP, Laravel, JavaScript e React.",
-        "Criei landing pages responsivas com HTML, CSS e JavaScript, com foco em performance e conversão.",
-        "Construí aplicações SaaS para gestão financeira e controle de horários e agendas, com Laravel, PostgreSQL e Vue.js.",
-        "Implementei e customizei blogs em WordPress, com ajustes de layout, novas funcionalidades e otimização."
+        "Foi onde comecei a desenvolver profissionalmente, criando sites e sistemas web sob medida para pequenos negócios.",
+        "Cuidei dos projetos de ponta a ponta, da conversa com o cliente à publicação, no front-end e no back-end.",
+        "Stack: PHP, Laravel, JavaScript, React, Vue.js, PostgreSQL e WordPress."
       ]
     },
     {
@@ -108,7 +103,7 @@
       "about": "Escola; o TI era um setor de apoio, não a atividade principal.",
       "role": "Estagiário de TI",
       "logo": "/companies/colegio-santa-terezinha.png",
-      "companyColor": "#1C215A",
+      "companyColor": "#98A2F0",
       "period": "Jul 2022 - Set 2023",
       "highlights": [
         "Suporte de TI e manutenção dos sites institucionais.",

@@ -1,5 +1,5 @@
 import githubReposData from '../../data/github-repos.json'
-import { site } from './site-data'
+import { type ProjectStatus, site } from './site-data'
 
 interface GithubRepo {
   name: string
@@ -14,6 +14,7 @@ export interface Project {
   language: string | null
   stack: string[]
   image: string | null
+  status: ProjectStatus | null
   repoUrl: string
   demoUrl: string | null
 }
@@ -25,7 +26,7 @@ function buildProjects(): Project[] {
   const seen = new Set<string>()
 
   return site.projects.featured.map(
-    ({ repo: name, description, stack, image }) => {
+    ({ repo: name, description, stack, image, status }) => {
       if (seen.has(name)) {
         throw new Error(
           `[projects] "${name}" is listed more than once in data/site/projects.json (projects.featured).`
@@ -47,6 +48,7 @@ function buildProjects(): Project[] {
         language: repo.language,
         stack: stack ?? [],
         image: image ?? null,
+        status: status ?? null,
         repoUrl: repo.url,
         demoUrl: repo.homepage || null,
       }

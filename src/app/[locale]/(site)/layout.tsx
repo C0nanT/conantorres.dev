@@ -12,7 +12,7 @@ export default function SiteLayout({
   return (
     <>
       <div className="flex flex-col">
-        <Suspense fallback={<div className="h-16 bg-background" />}>
+        <Suspense fallback={<div className="h-[72px] bg-background" />}>
           <Navigation />
         </Suspense>
         <main className="min-h-screen">

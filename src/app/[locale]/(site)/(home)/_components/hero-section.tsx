@@ -1,6 +1,5 @@
 'use client'
 
-import { CautionTape } from '@/components/common/caution-tape'
 import * as FancyButton from '@/components/common/fancy-button'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
@@ -12,28 +11,24 @@ import {
   ArrowDown,
   Award,
   Briefcase,
-  Code2,
   FolderGit2,
   type LucideIcon,
   MapPin,
   Quote,
   Rocket,
+  Scale,
+  Target,
   Users,
 } from 'lucide-react'
 import { useTranslations } from 'next-intl'
-import Image from 'next/image'
 import type { ComponentType } from 'react'
 import { LiaBookSolid } from 'react-icons/lia'
-import { AvailableBadge } from './available-badge'
-import { CursorSwapHighlight } from './cursor-swap-highlight'
+import { HeroPortrait } from './hero-portrait'
 import { IntroAudio } from './intro-audio'
 
 interface HeroHighlight {
   label: string
-  image?: string
-  icon?: ComponentType<{ className?: string }>
-  // On hover the image flies to the pointer and becomes the cursor.
-  swapsWithCursor?: boolean
+  icon: ComponentType<{ className?: string }>
 }
 
 interface HeroStat {
@@ -41,7 +36,6 @@ interface HeroStat {
   value: string
   icon: LucideIcon
   href?: string
-  isUnderMaintenance?: boolean
 }
 
 interface HeroSectionProps {
@@ -61,6 +55,7 @@ export function HeroSection({ projectsCount }: HeroSectionProps) {
 
   const t = useTranslations('hero')
   const { profile } = site
+  const productionCount = site.projects.production.length
 
   const stats: HeroStat[] = [
     {
@@ -80,26 +75,25 @@ export function HeroSection({ projectsCount }: HeroSectionProps) {
       icon: Briefcase,
     },
     {
-      label: t('stats.freelances'),
-      value: profile.stats.freelances,
+      label: t('stats.production'),
+      value: String(productionCount),
       icon: Rocket,
-      isUnderMaintenance: true,
+      href: '/#projetos',
     },
   ]
 
   const highlights: HeroHighlight[] = [
     {
-      label: site.content.hero.highlights.architecture,
-      icon: Code2,
+      label: site.content.hero.highlights.problem,
+      icon: Target,
+    },
+    {
+      label: site.content.hero.highlights.decisions,
+      icon: Scale,
     },
     {
       label: site.content.hero.highlights.people,
       icon: Users,
-    },
-    {
-      label: site.content.hero.highlights.ai,
-      image: '/icons/claude-code.svg',
-      swapsWithCursor: true,
     },
     {
       label: site.content.hero.highlights.learning,
@@ -165,51 +159,26 @@ export function HeroSection({ projectsCount }: HeroSectionProps) {
               </p>
             </div>
 
-            {/* Photo + highlights: side by side below lg (the big photo
+            {/* Portrait + highlights: side by side below lg (the full frame
                 lives in the right column from lg up) */}
-            <div className="grid grid-cols-[1fr_8.5rem] items-center gap-4 sm:grid-cols-[1fr_11rem] sm:gap-6 lg:block">
-              <div className="relative order-2 aspect-square overflow-hidden rounded-2xl border border-border/20 bg-muted/30 lg:hidden">
-                <Image
-                  src={profile.images.hero}
-                  alt={`${profile.displayName} - ${profile.jobTitle}`}
-                  fill={true}
-                  className="select-none object-cover object-[95%_center]"
-                  quality={90}
-                  sizes="(max-width: 640px) 136px, 176px"
-                />
-              </div>
+            <div className="grid grid-cols-[1fr_9.5rem] items-center gap-4 sm:grid-cols-[1fr_15rem] sm:gap-6 lg:block">
+              <HeroPortrait variant="compact" className="order-2 lg:hidden" />
               {/* Highlights */}
               <div className="grid grid-cols-1 gap-2 lg:grid-cols-2">
                 {highlights.map((highlight) => {
                   const Icon = highlight.icon
-
-                  if (highlight.image && highlight.swapsWithCursor) {
-                    return (
-                      <CursorSwapHighlight
-                        key={highlight.label}
-                        label={highlight.label}
-                        image={highlight.image}
-                      />
-                    )
-                  }
 
                   return (
                     <div
                       key={highlight.label}
                       className="group flex items-center gap-2 transition-transform duration-200 ease-out motion-safe:hover:translate-x-1"
                     >
-                      {Icon && (
-                        <Icon className="h-4 w-4 shrink-0 transition-transform duration-200 motion-safe:group-hover:scale-125 motion-safe:group-hover:-rotate-6" />
-                      )}
-                      {highlight.image && (
-                        <Image
-                          src={highlight.image}
-                          alt=""
-                          width={16}
-                          height={16}
-                          className="shrink-0 transition-transform duration-200 motion-safe:group-hover:scale-125"
-                        />
-                      )}
+                      <span
+                        aria-hidden="true"
+                        className="flex size-7 shrink-0 items-center justify-center rounded-md border border-border/40 bg-muted/30 text-primary"
+                      >
+                        <Icon className="h-4 w-4 transition-transform duration-200 motion-safe:group-hover:scale-125 motion-safe:group-hover:-rotate-6" />
+                      </span>
                       <span className="text-sm font-medium">
                         {highlight.label}
                       </span>
@@ -237,24 +206,7 @@ export function HeroSection({ projectsCount }: HeroSectionProps) {
 
           {/* Right Column - Image & Stats */}
           <div className="space-y-8 max-sm:space-y-6">
-            {/* Profile Image */}
-            <div className="relative max-lg:hidden">
-              {/* The photo fades out from its middle to the left edge, border
-                  included, so the empty wall melts into the page. */}
-              <div className="relative aspect-[3/2] w-full overflow-hidden rounded-2xl border border-border/20 bg-muted/30 [mask-image:linear-gradient(to_right,transparent,black_60%)]">
-                <Image
-                  src={profile.images.hero}
-                  alt={`${profile.displayName} - ${profile.jobTitle}`}
-                  fill={true}
-                  className="select-none object-cover"
-                  quality={90}
-                  priority={true}
-                  sizes="(max-width: 1024px) 100vw, 560px"
-                />
-              </div>
-
-              <AvailableBadge />
-            </div>
+            <HeroPortrait variant="full" className="max-lg:hidden" />
 
             {/* Stats Grid */}
             <div className="grid grid-cols-2 gap-3">
@@ -279,25 +231,12 @@ export function HeroSection({ projectsCount }: HeroSectionProps) {
                         className="absolute right-2 top-2 h-12 w-12 rotate-12 text-primary/25 transition-[transform,color] duration-300 ease-out group-hover:text-primary/40 motion-safe:group-hover:rotate-[24deg] motion-safe:group-hover:scale-110"
                       />
                     </div>
-                    <CardContent
-                      className={cn(
-                        'relative p-3',
-                        stat.isUnderMaintenance &&
-                          'select-none opacity-30 blur-[1.5px]'
-                      )}
-                      aria-hidden={stat.isUnderMaintenance}
-                    >
+                    <CardContent className="relative p-3">
                       <div className="text-2xl font-bold">{stat.value}</div>
                       <div className="text-xs text-muted-foreground">
                         {stat.label}
                       </div>
                     </CardContent>
-                    {stat.isUnderMaintenance && (
-                      <CautionTape
-                        label={t('stats.maintenance')}
-                        className="absolute inset-x-[-15%] top-1/2 -translate-y-1/2 -rotate-[8deg]"
-                      />
-                    )}
                   </Card>
                 )
 

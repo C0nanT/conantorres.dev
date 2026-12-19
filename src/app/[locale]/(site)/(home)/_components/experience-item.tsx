@@ -51,23 +51,12 @@ export function ExperienceItem({ job }: { job: Experience }) {
         />
         <span
           aria-hidden="true"
-          className="absolute top-[7px] -left-[6px] size-3.5 rounded-full border-2 border-primary bg-background transition-colors duration-200 group-first:bg-primary group-hover:bg-primary"
+          className="absolute top-[7px] -left-[6px] size-3.5 rounded-full border-2 border-detail bg-background transition-colors duration-200 group-first:bg-detail group-hover:bg-detail"
         />
         {/* company: logo (when there is one) + name, above the role */}
         <div className="mb-2 flex min-h-7 items-center gap-2.5">
           {job.logo && (
-            <span className="relative flex-shrink-0">
-              {/* optional glow behind the logo: the color at the centre,
-                  fading to fully transparent at the circle's edge */}
-              {job.logoGlow && (
-                <span
-                  aria-hidden="true"
-                  className="absolute -inset-2.5"
-                  style={{
-                    background: `radial-gradient(circle closest-side, ${job.logoGlow}, transparent)`,
-                  }}
-                />
-              )}
+            <span className="flex-shrink-0">
               <CompanyLogo logo={job.logo} />
             </span>
           )}
@@ -165,7 +154,7 @@ export function ExperienceItem({ job }: { job: Experience }) {
                     >
                       <span
                         aria-hidden="true"
-                        className="absolute left-0 text-primary"
+                        className="absolute left-0 text-detail"
                       >
                         ▸
                       </span>

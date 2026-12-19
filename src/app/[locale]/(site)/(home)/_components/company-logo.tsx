@@ -31,12 +31,15 @@ export function CompanyLogo({ logo }: { logo: string }) {
     )
   }
   return (
-    <Image
-      src={logo}
-      alt=""
-      width={24}
-      height={24}
-      className="relative size-6 object-contain"
-    />
+    // the files are drawn for a light background, so they sit on a white chip
+    <span className="flex size-8 items-center justify-center rounded-md bg-white p-1">
+      <Image
+        src={logo}
+        alt=""
+        width={24}
+        height={24}
+        className="size-6 object-contain"
+      />
+    </span>
   )
 }

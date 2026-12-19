@@ -43,7 +43,7 @@ export function BookmarkMenu({
         >
           <Bookmark
             className={
-              isPageMarked ? 'h-4 w-4 fill-blue-600 text-blue-600' : 'h-4 w-4'
+              isPageMarked ? 'h-4 w-4 fill-blue-400 text-blue-400' : 'h-4 w-4'
             }
           />
           {pages.length > 0 && (
@@ -64,7 +64,7 @@ export function BookmarkMenu({
           {isPageMarked ? (
             <BookmarkMinus className="mr-2 h-4 w-4" />
           ) : (
-            <BookmarkPlus className="mr-2 h-4 w-4 text-blue-600" />
+            <BookmarkPlus className="mr-2 h-4 w-4 text-blue-400" />
           )}
           {isPageMarked ? t('remove', { page }) : t('add', { page })}
         </Button>
@@ -89,7 +89,7 @@ export function BookmarkMenu({
                     setIsOpen(false)
                   }}
                 >
-                  <Bookmark className="mr-2 h-4 w-4 fill-blue-600 text-blue-600" />
+                  <Bookmark className="mr-2 h-4 w-4 fill-blue-400 text-blue-400" />
                   {t('page', { page: marked })}
                 </Button>
                 <Button

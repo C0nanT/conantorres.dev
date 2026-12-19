@@ -15,7 +15,7 @@ export default async function NotFound() {
           <CardContent className="p-12 text-center space-y-8">
             {/* 404 Illustration */}
             <div className="space-y-4">
-              <div className="text-8xl font-bold text-primary/20">404</div>
+              <div className="text-8xl font-bold text-primary/70">404</div>
               <h1 className="text-3xl font-bold">{t('title')}</h1>
               <p className="text-lg text-muted-foreground">
                 {t('description')}

@@ -5,13 +5,19 @@ import {
   generateStructuredData,
 } from '@/lib/metadata'
 import { site } from '@/lib/site-data'
+import { THEME_COLORS } from '@/lib/theme-colors'
 import { GeistMono } from 'geist/font/mono'
 import { GeistSans } from 'geist/font/sans'
-import type { Metadata } from 'next'
+import type { Metadata, Viewport } from 'next'
 import { NextIntlClientProvider } from 'next-intl'
 import { getMessages } from 'next-intl/server'
 import { notFound } from 'next/navigation'
 import '@/styles/globals.css'
+
+export const viewport: Viewport = {
+  themeColor: THEME_COLORS.background,
+  colorScheme: 'dark',
+}
 
 export async function generateMetadata({
   params,
@@ -46,7 +52,7 @@ export async function generateMetadata({
         {
           rel: 'mask-icon',
           url: '/safari-pinned-tab.svg',
-          color: '#000000',
+          color: THEME_COLORS.foreground,
         },
       ],
     },

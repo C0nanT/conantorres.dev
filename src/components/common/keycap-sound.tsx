@@ -226,7 +226,7 @@ export function KeycapSound() {
                     {/* the switch stem, seen from above */}
                     <span
                       aria-hidden="true"
-                      className="relative flex size-6 shrink-0 items-center justify-center rounded border border-border bg-muted"
+                      className="relative flex size-6 shrink-0 items-center justify-center rounded border border-border bg-foreground"
                     >
                       <span
                         className="size-3 rounded-[2px]"

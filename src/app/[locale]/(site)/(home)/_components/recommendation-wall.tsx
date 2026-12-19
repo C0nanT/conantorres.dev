@@ -82,7 +82,7 @@ export function RecommendationWall({
                     className={cn(
                       'relative flex rounded-full transition-[opacity,filter] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring',
                       !isSelected &&
-                        'opacity-60 grayscale hover:opacity-100 hover:grayscale-0'
+                        'opacity-80 grayscale hover:opacity-100 hover:grayscale-0'
                     )}
                   >
                     {isSelected && (
@@ -94,7 +94,7 @@ export function RecommendationWall({
                             ? { duration: 0 }
                             : { type: 'spring', stiffness: 380, damping: 34 }
                         }
-                        className="absolute -inset-[3px] rounded-full ring-2 ring-primary"
+                        className="absolute -inset-[3px] rounded-full ring-2 ring-detail"
                       />
                     )}
                     <RecommendationAvatar person={item} size="sm" />
