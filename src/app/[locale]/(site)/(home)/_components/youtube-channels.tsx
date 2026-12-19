@@ -24,7 +24,7 @@ export async function YouTubeChannels() {
     <section
       id="youtube"
       data-toc="YouTube"
-      className="section-tone scroll-mt-16 py-16 lg:py-20"
+      className="section-tone py-16 lg:py-20"
     >
       <div className="max-w-6xl mx-auto px-4">
         <div className="text-center space-y-4 mb-12">
@@ -71,7 +71,7 @@ export async function YouTubeChannels() {
                       sizes="(max-width: 768px) 100vw, 360px"
                     />
                     <div className="absolute inset-0 flex items-center justify-center bg-black/20 opacity-0 transition-opacity group-hover:opacity-100">
-                      <div className="flex h-14 w-14 items-center justify-center rounded-full bg-foreground text-white transition-transform duration-300 motion-safe:scale-75 motion-safe:group-hover:scale-100">
+                      <div className="flex h-14 w-14 items-center justify-center rounded-full bg-foreground text-background transition-transform duration-300 motion-safe:scale-75 motion-safe:group-hover:scale-100">
                         <Play className="ml-1 h-7 w-7" />
                       </div>
                     </div>

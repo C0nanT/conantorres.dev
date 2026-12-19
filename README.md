@@ -4,7 +4,7 @@ Site pessoal de **Conan Torres**, Desenvolvedor Full Stack Sênior e Tech Lead n
 
 🌐 **[conantorres.dev](https://conantorres.dev)**
 
-![Pré-visualização do site](public/og-image.png)
+![Pré-visualização do site](public/og-image-oficina.png)
 
 ## Sobre o projeto
 

@@ -2,11 +2,14 @@
 
 import { MobileMenu } from '@/components/layout/mobile-menu'
 import { NavigationDock } from '@/components/layout/navigation-dock'
+import { QuickSearch } from '@/components/layout/quick-search'
 import { Button } from '@/components/ui/button'
 import { Link, usePathname } from '@/lib/navigation'
 import { getSocialLinksForNav } from '@/lib/site-data'
+import { type SiteNavigationKey, siteNavigation } from '@/lib/site-navigation'
 import { useTranslations } from 'next-intl'
 import { useState } from 'react'
+import type { IconType } from 'react-icons'
 import { FaLinkedin } from 'react-icons/fa6'
 import {
   RiBook2Line,
@@ -19,17 +22,13 @@ import {
 } from 'react-icons/ri'
 import { LogoHorizontal } from '../common'
 
-const getNavigationItems = (t: (key: string) => string) => [
-  { name: t('navigation.home'), href: '/', icon: RiHomeLine },
-  { name: t('navigation.about'), href: '/about', icon: RiUserLine },
-  { name: t('navigation.projects'), href: '/projects', icon: RiFolderLine },
-  {
-    name: t('navigation.certificates'),
-    href: '/certificates',
-    icon: RiFileListLine,
-  },
-  { name: t('navigation.books'), href: '/books', icon: RiBook2Line },
-]
+const navigationIcons: Record<SiteNavigationKey, IconType> = {
+  home: RiHomeLine,
+  about: RiUserLine,
+  projects: RiFolderLine,
+  certificates: RiFileListLine,
+  books: RiBook2Line,
+}
 
 const getSocialIcon = (name: string) => {
   switch (name) {
@@ -50,9 +49,17 @@ export function Navigation() {
   const pathname = usePathname()
   const t = useTranslations()
 
-  const navigationItems = getNavigationItems(t)
+  const navigationItems = siteNavigation.map((item) => ({
+    name: t(`navigation.${item.key}`),
+    href: item.href,
+    icon: navigationIcons[item.key],
+  }))
 
   const isActive = (href: string) => {
+    if (href.includes('#')) {
+      return false
+    }
+
     if (href === '/') {
       return pathname === '/'
     }
@@ -68,24 +75,32 @@ export function Navigation() {
   }))
 
   return (
-    <header className="sticky top-0 z-50 w-full bg-card border-b-2 py-1 border-dotted border-border/40">
-      <div className="max-w-6xl mx-auto flex h-16 items-center justify-between px-4">
+    <header className="pointer-events-none sticky top-0 z-50 h-[72px] px-3">
+      <div className="pointer-events-auto mx-auto mt-3 flex w-fit max-w-full items-center justify-between gap-2 rounded-full border border-border/60 bg-card/90 p-1.5 pl-3 shadow-lg shadow-black/20 backdrop-blur-md max-md:w-full max-md:max-w-md">
         {/* Logo */}
         <Link
           href="/"
-          className="flex items-center space-x-2 group [-webkit-tap-highlight-color:transparent]"
+          className="flex min-h-11 items-center space-x-2 rounded-full group [-webkit-tap-highlight-color:transparent]"
         >
           <LogoHorizontal isPressable={true} />
         </Link>
         {/* Desktop Navigation */}
-        <nav className="hidden md:flex items-center">
+        <nav className="hidden items-center md:flex">
           <NavigationDock items={navigationData} />
         </nav>
+        <div
+          aria-hidden="true"
+          className="hidden h-6 w-px shrink-0 bg-border md:block"
+        />
+        <div className="ml-auto md:ml-0">
+          <QuickSearch pages={navigationItems} />
+        </div>
         {/* Mobile Menu Button */}
         <Button
           variant="ghost"
           size="sm"
-          className="md:hidden h-9 w-9 p-0 hover:bg-muted/50"
+          className="h-11 w-11 shrink-0 rounded-full p-0 hover:bg-muted/50 md:hidden"
+          aria-expanded={isOpen}
           onClick={() => setIsOpen(!isOpen)}
         >
           {isOpen ? (

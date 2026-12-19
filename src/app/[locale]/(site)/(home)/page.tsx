@@ -2,8 +2,10 @@ import { projects } from '@/lib/projects'
 import {
   ExperienceSection,
   HeroSection,
+  HighlightQuote,
+  ProductionProjects,
   RecommendationsSection,
-  StudyingTeaser,
+  StudyingCertificates,
   YouTubeChannels,
 } from './_components'
 
@@ -12,9 +14,11 @@ export default function HomePage() {
     <>
       <HeroSection projectsCount={projects.length} />
       <ExperienceSection />
+      <HighlightQuote />
+      <ProductionProjects />
       <RecommendationsSection />
+      <StudyingCertificates />
       <YouTubeChannels />
-      <StudyingTeaser />
     </>
   )
 }

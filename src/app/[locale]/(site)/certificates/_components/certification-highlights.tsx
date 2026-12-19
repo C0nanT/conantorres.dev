@@ -58,7 +58,7 @@ export async function CertificationHighlights({
                 {(hasLink) => (
                   <>
                     <div className="flex items-center justify-between">
-                      <span className="flex size-10 items-center justify-center rounded-full bg-primary/10 text-primary">
+                      <span className="flex size-10 items-center justify-center rounded-full bg-detail/10 text-detail">
                         <Icon aria-hidden="true" className="size-5" />
                       </span>
                       {hasLink && (
@@ -69,7 +69,7 @@ export async function CertificationHighlights({
                       )}
                     </div>
                     <div className="space-y-1">
-                      <p className="text-xs font-medium uppercase tracking-wide text-primary">
+                      <p className="text-xs font-medium uppercase tracking-wide text-detail">
                         {t(`highlights.${kind}`)}
                       </p>
                       <p className="font-semibold leading-snug">{title}</p>

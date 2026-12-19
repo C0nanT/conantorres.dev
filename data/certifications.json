@@ -4,6 +4,7 @@
   "certifications": [
     {
       "id": "anthropic-introduction-to-model-context-protocol",
+      "homeOrder": 3,
       "title": "Introduction to Model Context Protocol",
       "issuer": "Anthropic",
       "issuedAt": "2026-12",
@@ -39,6 +40,7 @@
     },
     {
       "id": "palestrante-encontro-tecnologia-defensorias-publicas-regiao-sul",
+      "homeOrder": 2,
       "highlight": "talk",
       "title": "Palestrante: 1° Encontro de Tecnologia das Defensorias Públicas da Região Sul",
       "issuer": "Defensoria Pública do Estado do Rio Grande do Sul",
@@ -70,6 +72,7 @@
     },
     {
       "id": "full-cycle-curso-de-banco-de-dados-relacionais-e-sql",
+      "homeOrder": 6,
       "title": "Curso de Banco de dados relacionais e SQL",
       "issuer": "Full Cycle",
       "issuedAt": "2025-12",
@@ -80,6 +83,7 @@
     },
     {
       "id": "full-cycle-curso-de-fundamentos-de-cloud-computing-aws",
+      "homeOrder": 4,
       "title": "Curso de Fundamentos de Cloud Computing (AWS)",
       "issuer": "Full Cycle",
       "issuedAt": "2025-12",
@@ -90,6 +94,7 @@
     },
     {
       "id": "full-cycle-curso-de-docker-para-producao",
+      "homeOrder": 5,
       "title": "Curso de Docker para produção",
       "issuer": "Full Cycle",
       "issuedAt": "2025-12",
@@ -121,6 +126,7 @@
     },
     {
       "id": "uniasselvi-analise-e-desenvolvimento-de-sistemas",
+      "homeOrder": 1,
       "highlight": "graduation",
       "title": "Análise e Desenvolvimento de Sistemas",
       "issuer": "UNIASSELVI",

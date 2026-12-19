@@ -1,10 +1,42 @@
 {
   "projects": {
+    "production": [
+      {
+        "id": "proex",
+        "name": "PROEX",
+        "context": "Defensoria Pública de SC",
+        "text": "Liderei o desenvolvimento do sistema, construído do zero e usado por mais de 150 defensores públicos em todo o estado de Santa Catarina.",
+        "stack": ["PHP", "Laravel", "React", "TypeScript", "PostgreSQL", "AWS"],
+        "featured": true
+      },
+      {
+        "id": "doe",
+        "name": "Diário Oficial Eletrônico",
+        "context": "Defensoria Pública de SC",
+        "text": "Conduzi a modernização da plataforma que publica os atos oficiais da instituição, com mais segurança, observabilidade e deploy automatizado.",
+        "stack": ["TypeScript", "PostgreSQL"]
+      },
+      {
+        "id": "decision-suite",
+        "name": "Decision Suite",
+        "context": "FiveLabs",
+        "text": "Construí serviços, regras de negócio e integrações de uma plataforma que usa agentes de IA para apoiar decisões executivas.",
+        "stack": ["Laravel", "React", "PostgreSQL"]
+      },
+      {
+        "id": "gestao-sistemapet",
+        "name": "Gestão SistemaPET",
+        "context": "SistemaPET",
+        "text": "Mantive e evoluí o ERP de gestão para o mercado pet, com mais de 750 clientes.",
+        "stack": ["PHP Vanilla", "MySQL", "HTML", "CSS", "JavaScript"]
+      }
+    ],
     "featured": [
       {
         "repo": "payments",
-        "description": "",
-        "stack": []
+        "description": "Sistema de pagamentos em Go com seis microsserviços, livro-razão de dupla entrada, eventos e observabilidade.",
+        "stack": ["Go"],
+        "status": "em-andamento-estudo"
       },
       {
         "repo": "translate-selected",
@@ -33,8 +65,8 @@
       },
       {
         "repo": "corslab",
-        "description": "",
-        "stack": []
+        "description": "CLI em Go que verifica a configuração de CORS de APIs e backends. Envia requisições com origens maliciosas e analisa os cabeçalhos de resposta, com saída em texto ou JSON para uso em CI. Só para sistemas próprios ou autorizados.",
+        "stack": ["Go", "HTTP", "CORS"]
       }
     ]
   }

@@ -3,7 +3,9 @@ import { CopyEmailButton } from '@/components/layout/copy-email-button'
 import { Separator } from '@/components/ui/separator'
 import { Link } from '@/lib/navigation'
 import { site } from '@/lib/site-data'
+import { type SiteNavigationKey, siteNavigation } from '@/lib/site-navigation'
 import { ArrowUpRight, Github, Linkedin, MapPin } from 'lucide-react'
+import { getTranslations } from 'next-intl/server'
 
 interface FooterLink {
   name: string
@@ -17,13 +19,15 @@ interface FooterSection {
   links: FooterLink[]
 }
 
-const footerSections: FooterSection[] = [
+const getFooterSections = (
+  getPageName: (key: SiteNavigationKey) => string
+): FooterSection[] => [
   {
     title: 'Páginas',
-    links: [
-      { name: 'Início', href: '/' },
-      { name: 'Sobre', href: '/about' },
-    ],
+    links: siteNavigation.map((item) => ({
+      name: getPageName(item.key),
+      href: item.href,
+    })),
   },
   {
     title: 'Redes',
@@ -59,7 +63,9 @@ function splitTrailingFlag(text: string): [string, string] {
   return match ? [match[1] ?? text, match[2] ?? ''] : [text, '']
 }
 
-export function Footer() {
+export async function Footer() {
+  const t = await getTranslations('navigation')
+  const footerSections = getFooterSections((key) => t(key))
   const { profile, social } = site
   const [locationText, locationFlag] = splitTrailingFlag(
     profile.location.display

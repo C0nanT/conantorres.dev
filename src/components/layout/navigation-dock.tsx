@@ -53,14 +53,7 @@ export function NavigationDock({ items, className }: NavigationDockProps) {
   return (
     <div className="mx-2 flex max-w-full items-center relative">
       <div
-        className={cn(
-          'mx-auto flex gap-2 bg-card/80 border border-border/30 backdrop-blur-sm px-3 py-2 relative',
-          prefersReducedMotion
-            ? 'transition-none'
-            : 'transition-all duration-500 ease-out',
-          className
-        )}
-        style={{ borderRadius: '20px' }}
+        className={cn('mx-auto flex gap-1 relative', className)}
         role="toolbar"
         aria-label="Navigation dock"
       >
@@ -72,11 +65,11 @@ export function NavigationDock({ items, className }: NavigationDockProps) {
             <div
               key={item.href}
               className={cn(
-                'relative flex items-center justify-center h-10 rounded-lg group flex-shrink-0',
+                'relative flex items-center justify-center h-11 rounded-full group flex-shrink-0',
                 prefersReducedMotion
                   ? 'transition-none'
                   : 'transition-all duration-500 ease-out',
-                'min-w-10'
+                'min-w-11'
               )}
             >
               <FancyButton.Root
@@ -84,8 +77,10 @@ export function NavigationDock({ items, className }: NavigationDockProps) {
                 asChild={true}
                 variant={isActive ? 'basic' : 'ghost'}
                 className={cn(
-                  'relative overflow-hidden w-full gap-0',
-                  isActive ? 'px-4' : 'px-0',
+                  'relative h-11 w-full gap-0 overflow-hidden rounded-full',
+                  isActive
+                    ? 'border-detail/40 bg-detail/15 px-4 text-detail hover:bg-detail/20 hover:text-detail'
+                    : 'px-0',
                   prefersReducedMotion
                     ? 'transition-none'
                     : 'transition-all duration-500 ease-out'
@@ -119,14 +114,14 @@ export function NavigationDock({ items, className }: NavigationDockProps) {
                     </span>
                   </span>
                   {isActive && (
-                    <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent opacity-50 -translate-x-full animate-[shine_2s_ease-in-out_infinite]" />
+                    <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent opacity-50 -translate-x-full animate-[shine_2s_ease-in-out_infinite] motion-reduce:animate-none" />
                   )}
                 </Link>
               </FancyButton.Root>
               {!isActive && (
                 <div
                   className={cn(
-                    'absolute top-full mt-2 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-md bg-popover border border-border px-3 py-2 text-xs text-foreground shadow-lg opacity-0 group-hover:opacity-100 pointer-events-none z-[100]',
+                    'absolute top-full mt-2 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-md bg-popover border border-border px-3 py-2 text-xs text-foreground shadow-lg opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 pointer-events-none z-[100]',
                     prefersReducedMotion
                       ? 'transition-none'
                       : 'transition-opacity duration-200'

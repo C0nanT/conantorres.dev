@@ -3,6 +3,7 @@ import { Badge } from '@/components/ui/badge'
 import { getAge } from '@/lib/age'
 import { site } from '@/lib/site-data'
 import { cn } from '@/lib/styling'
+import { THEME_COLORS } from '@/lib/theme-colors'
 import { User, Users } from 'lucide-react'
 import { getTranslations } from 'next-intl/server'
 import { getAboutIcon } from './about-icons'
@@ -12,22 +13,19 @@ const AGE_TOKEN = '{idade}'
 // `**texto**` in the bio marks a highlighted keyword.
 const HIGHLIGHT_PATTERN = /\*\*(.+?)\*\*/g
 
-// A cursor image cannot read CSS variables, so the hover color (`--primary`
-// in globals.css, light and dark) is repeated here: keep both in sync.
-const CURSOR_COLORS = {
-  light: { fill: 'hsl(14 48% 43%)', outline: '#fff' },
-  dark: { fill: 'hsl(30 100% 69%)', outline: '#000' },
-}
+// A cursor image cannot read CSS variables, so it uses the hex palette.
+const CURSOR_FILL = THEME_COLORS.primary
+const CURSOR_OUTLINE = THEME_COLORS.background
 
 // A symbol starting with `path:` is an SVG path on a 32×32 grid, drawn as a
 // line (for shapes no text character has, e.g. a chart zigzag).
 const PATH_PREFIX = 'path:'
 
-function symbolSvg(symbol: string, colors: { fill: string; outline: string }) {
+function symbolSvg(symbol: string) {
   if (symbol.startsWith(PATH_PREFIX)) {
     const d = symbol.slice(PATH_PREFIX.length)
     const line = 'fill="none" stroke-linecap="round" stroke-linejoin="round"'
-    return `<path d="${d}" ${line} stroke="${colors.outline}" stroke-width="5.5"/><path d="${d}" ${line} stroke="${colors.fill}" stroke-width="3"/>`
+    return `<path d="${d}" ${line} stroke="${CURSOR_OUTLINE}" stroke-width="5.5"/><path d="${d}" ${line} stroke="${CURSOR_FILL}" stroke-width="3"/>`
   }
   // Ignore the text-presentation selector (U+FE0E) when counting characters.
   const length = [...symbol.replace('︎', '')].length
@@ -37,30 +35,21 @@ function symbolSvg(symbol: string, colors: { fill: string; outline: string }) {
     .replaceAll('&', '&amp;')
     .replaceAll('<', '&lt;')
     .replaceAll('>', '&gt;')
-  return `<text x="16" y="${y}" font-size="${fontSize}" font-weight="700" text-anchor="middle" fill="${colors.fill}" stroke="${colors.outline}" stroke-width="1.5" paint-order="stroke">${text}</text>`
+  return `<text x="16" y="${y}" font-size="${fontSize}" font-weight="700" text-anchor="middle" fill="${CURSOR_FILL}" stroke="${CURSOR_OUTLINE}" stroke-width="1.5" paint-order="stroke">${text}</text>`
 }
 
 // A mouse cursor drawn from a symbol (a text character like ♞, or a
 // `path:`) in the hover color; falls back to the default cursor where SVG
 // cursors are not supported.
-function symbolCursor(
-  symbol: string,
-  colors: { fill: string; outline: string }
-) {
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32">${symbolSvg(symbol, colors)}</svg>`
+function symbolCursor(symbol: string) {
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32">${symbolSvg(symbol)}</svg>`
   return `url("data:image/svg+xml,${encodeURIComponent(svg)}") 16 16, auto`
 }
 
-// The cursor for each theme goes into a CSS variable; the class picks one.
+// The cursor goes into a CSS variable, which the class above the text reads.
 function symbolCursorStyle(symbol: string) {
-  return {
-    '--symbol-cursor': symbolCursor(symbol, CURSOR_COLORS.light),
-    '--symbol-cursor-dark': symbolCursor(symbol, CURSOR_COLORS.dark),
-  } as React.CSSProperties
+  return { '--symbol-cursor': symbolCursor(symbol) } as React.CSSProperties
 }
-
-const SYMBOL_CURSOR_CLASS =
-  '[cursor:var(--symbol-cursor)] dark:[cursor:var(--symbol-cursor-dark)]'
 
 function renderHighlights(text: string, symbols: Record<string, string>) {
   const nodes: React.ReactNode[] = []
@@ -77,7 +66,7 @@ function renderHighlights(text: string, symbols: Record<string, string>) {
         key={start}
         className={cn(
           'relative font-semibold text-foreground transition-colors duration-200 hover:text-primary after:absolute after:inset-x-0 after:-bottom-0.5 after:h-0.5 after:origin-left after:scale-x-0 after:rounded-full after:bg-primary after:transition-transform after:duration-300 hover:after:scale-x-100 motion-reduce:transition-none motion-reduce:after:transition-none',
-          symbol && SYMBOL_CURSOR_CLASS
+          symbol && '[cursor:var(--symbol-cursor)]'
         )}
         style={symbol ? symbolCursorStyle(symbol) : undefined}
       >
@@ -152,7 +141,7 @@ export async function AboutHero() {
                     >
                       <Icon
                         aria-hidden="true"
-                        className="h-4 w-4 flex-shrink-0 text-primary transition-transform duration-200 motion-safe:group-hover:scale-125"
+                        className="h-4 w-4 flex-shrink-0 text-detail transition-transform duration-200 motion-safe:group-hover:scale-125"
                       />
                       <span className="text-sm">{hobby.label}</span>
                     </li>
@@ -200,11 +189,11 @@ export async function AboutHero() {
                       key={step.title}
                       className="group relative before:absolute before:-left-8 before:top-0 before:h-[calc(100%+1.5rem)] before:border-l-2 before:border-dashed before:border-border before:content-[''] last:before:hidden"
                     >
-                      <span className="absolute -left-[3.05rem] flex h-9 w-9 items-center justify-center rounded-full border bg-background text-primary transition-[transform,border-color,color,box-shadow] duration-300 motion-reduce:transition-none group-hover:border-primary group-hover:shadow-[0_0_0_5px] group-hover:shadow-primary/20">
+                      <span className="absolute -left-[3.05rem] flex h-9 w-9 items-center justify-center rounded-full border bg-background text-detail transition-[transform,border-color,color,box-shadow] duration-300 motion-reduce:transition-none group-hover:border-detail group-hover:shadow-[0_0_0_5px] group-hover:shadow-detail/20">
                         <Icon aria-hidden="true" className="h-4 w-4" />
                       </span>
                       <div className="transition-transform duration-300 motion-safe:group-hover:translate-x-2 motion-reduce:transition-none">
-                        <div className="text-xs font-semibold uppercase tracking-wide text-primary">
+                        <div className="text-xs font-semibold uppercase tracking-wide text-detail">
                           {step.time}
                         </div>
                         <div className="font-semibold">{step.title}</div>

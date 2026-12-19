@@ -106,3 +106,10 @@ const ISSUER_LOGOS = new Map<string, IssuerLogo>([
 export function getIssuerLogo(issuer: string): IssuerLogo | undefined {
   return ISSUER_LOGOS.get(issuer)
 }
+
+// The ones the data picked for the home page (`homeOrder`), in that order.
+export function getHomeCertifications(list: Certification[]): Certification[] {
+  return list
+    .filter((item) => item.homeOrder !== undefined)
+    .sort((a, b) => (a.homeOrder ?? 0) - (b.homeOrder ?? 0))
+}

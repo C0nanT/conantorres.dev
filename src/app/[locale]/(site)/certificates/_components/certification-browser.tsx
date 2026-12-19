@@ -44,7 +44,7 @@ export function CertificationBrowser({
         </h2>
         {/* below lg the issuers scroll sideways in one row */}
         <ul className="-mx-4 flex gap-1 overflow-x-auto px-4 pb-1 lg:mx-0 lg:flex-col lg:px-0 lg:pb-0">
-          <li>
+          <li className="shrink-0 lg:shrink">
             <button
               type="button"
               aria-pressed={selectedIssuer === null}
@@ -67,7 +67,7 @@ export function CertificationBrowser({
             const isSelected = selectedIssuer === issuer
 
             return (
-              <li key={issuer}>
+              <li key={issuer} className="shrink-0 lg:shrink">
                 <button
                   type="button"
                   aria-pressed={isSelected}

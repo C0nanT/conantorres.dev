@@ -9,9 +9,11 @@ const HOLD_TICKS = 8
 const DOTS = 3
 
 // Loop: types the label letter by letter, then the three dots one by one
-// (each hops once as it appears), holds, and erases everything. The full text
+// (each hops once as it appears), holds, and erases everything.
 // The badge grows and shrinks with the text: the content width is measured
 // and eased through a CSS width transition.
+// With reduced motion CSS swaps the loop for the full, still text: the server
+// does not know the preference, so rendering it differently breaks hydration.
 export function ReadingBadge({ label }: { label: string }) {
   const isStill = useReducedMotion() ?? false
   const total = label.length + DOTS
@@ -28,12 +30,10 @@ export function ReadingBadge({ label }: { label: string }) {
   const cycle = total * 2 + HOLD_TICKS
   const position = tick % cycle
   let typed = total
-  if (!isStill) {
-    if (position < total) {
-      typed = position
-    } else if (position >= total + HOLD_TICKS) {
-      typed = cycle - position
-    }
+  if (position < total) {
+    typed = position
+  } else if (position >= total + HOLD_TICKS) {
+    typed = cycle - position
   }
 
   const dotsShown = Math.max(0, typed - label.length)
@@ -47,9 +47,10 @@ export function ReadingBadge({ label }: { label: string }) {
 
   return (
     <Badge variant="outline">
+      <span className="hidden motion-reduce:inline">{label}...</span>
       <span
         aria-label={`${label}...`}
-        className="inline-flex whitespace-nowrap transition-[width] duration-150 ease-linear motion-reduce:transition-none [overflow-x:clip]"
+        className="inline-flex whitespace-nowrap transition-[width] duration-150 ease-linear motion-reduce:hidden [overflow-x:clip]"
         style={{ width }}
       >
         <span
@@ -63,7 +64,7 @@ export function ReadingBadge({ label }: { label: string }) {
             <motion.span
               // biome-ignore lint/suspicious/noArrayIndexKey: fixed-length dots
               key={i}
-              animate={isStill ? undefined : { y: [0, -4, 0] }}
+              animate={{ y: [0, -4, 0] }}
               transition={{ duration: 0.4, ease: 'easeOut' }}
             >
               .

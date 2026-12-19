@@ -3,9 +3,9 @@
     "hero": {
       "description": "Desenvolvedor Sênior Full Stack na Defensoria Pública de Santa Catarina, atuando como Tech Lead, com mais de 6 anos de experiência em desenvolvimento de software.",
       "highlights": {
-        "architecture": "Arquitetura antes do framework",
+        "problem": "Do problema à produção",
+        "decisions": "Decisões técnicas com porquê",
         "people": "Código e pessoas, na mesma medida",
-        "ai": "Claude no dia a dia",
         "learning": "Aprendo e passo adiante"
       }
     },

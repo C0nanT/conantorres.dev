@@ -99,7 +99,7 @@ export function LoadingScreen({
 
         {/* URL display */}
         <div className="absolute bottom-8 right-8">
-          <p className="font-mono text-xs text-muted-foreground/40 tracking-wider">
+          <p className="font-mono text-xs text-muted-foreground/80 tracking-wider">
             {typeof window !== 'undefined'
               ? window.location.href.toUpperCase()
               : ''}

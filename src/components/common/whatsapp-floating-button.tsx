@@ -1,17 +1,15 @@
 'use client'
 
-import { site } from '@/lib/site-data'
+import { getWhatsAppUrl } from '@/lib/site-data'
 import { MessageCircle } from 'lucide-react'
 import { useTranslations } from 'next-intl'
-
-const WHATSAPP_URL = `https://api.whatsapp.com/send/?phone=${site.contact.whatsapp}`
 
 export function WhatsappFloatingButton() {
   const t = useTranslations('common')
 
   return (
     <a
-      href={WHATSAPP_URL}
+      href={getWhatsAppUrl()}
       target="_blank"
       rel="noopener noreferrer"
       aria-label={t('whatsappChat')}
