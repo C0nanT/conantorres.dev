@@ -83,19 +83,15 @@ export function NavigationDock({ items, className }: NavigationDockProps) {
                     : 'px-0',
                   prefersReducedMotion
                     ? 'transition-none'
-                    : 'transition-all duration-500 ease-out'
+                    : // sem borda nem ring na transição: somem no clique
+                      'transition-[padding,color,background-color] duration-500 ease-out'
                 )}
               >
                 <Link
                   href={item.href}
                   prefetch={true}
                   onClick={(e) => handleLinkClick(item.href, isActive, e)}
-                  className={cn(
-                    'flex items-center justify-center py-2 relative z-10 w-full',
-                    prefersReducedMotion
-                      ? 'transition-none'
-                      : 'transition-all duration-500 ease-out'
-                  )}
+                  className="flex items-center justify-center py-2 relative z-10 w-full"
                 >
                   <FancyButton.Icon as={Icon} />
                   <span
