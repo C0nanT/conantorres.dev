@@ -18,8 +18,8 @@ interface DiagramLayout {
   edges: [x: number, y: number][][]
 }
 
-// client -> API -> queue -> services -> database, drawn three times from the same
-// chain. `frame` is the 640 x 480 drawing behind the brass frame: it stays on
+// client -> API -> service -> queue -> service -> database, drawn three times
+// from the same chain. `frame` is the 640 x 480 drawing behind the brass frame: it stays on
 // the sides and along the bottom edge, where the frame and the gears leave
 // room. `band` is the wide strip behind the highlighted quote. `compact` is the
 // same quote's drawing when the screen is too narrow for `band`: two short rows
@@ -32,8 +32,8 @@ export const DIAGRAM_LAYOUTS: Record<DiagramLayoutName, DiagramLayout> = {
     nodes: [
       { id: 'client', label: 'CLIENTE', x: 38, y: 306 },
       { id: 'api', label: 'API', x: 38, y: 396 },
-      { id: 'queue', label: 'FILA', x: 214, y: 452 },
-      { id: 'service-a', label: 'SERVIÇO', x: 426, y: 452 },
+      { id: 'service-a', label: 'SERVIÇO', x: 214, y: 452 },
+      { id: 'queue', label: 'FILA', x: 426, y: 452 },
       { id: 'service-b', label: 'SERVIÇO', x: 520, y: 452 },
       { id: 'database', label: 'BANCO', x: 612, y: 452 },
     ],
@@ -68,8 +68,8 @@ export const DIAGRAM_LAYOUTS: Record<DiagramLayoutName, DiagramLayout> = {
     nodes: [
       { id: 'client', label: 'CLIENTE', x: 140, y: 36 },
       { id: 'api', label: 'API', x: 420, y: 36 },
-      { id: 'queue', label: 'FILA', x: 700, y: 36 },
-      { id: 'service-a', label: 'SERVIÇO', x: 980, y: 36 },
+      { id: 'service-a', label: 'SERVIÇO', x: 700, y: 36 },
+      { id: 'queue', label: 'FILA', x: 980, y: 36 },
       { id: 'service-b', label: 'SERVIÇO', x: 800, y: 224 },
       { id: 'database', label: 'BANCO', x: 400, y: 224 },
     ],
@@ -105,8 +105,8 @@ export const DIAGRAM_LAYOUTS: Record<DiagramLayoutName, DiagramLayout> = {
     nodes: [
       { id: 'client', label: 'CLIENTE', x: 40, y: 36 },
       { id: 'api', label: 'API', x: 140, y: 36 },
-      { id: 'queue', label: 'FILA', x: 240, y: 36 },
-      { id: 'service-a', label: 'SERVIÇO', x: 240, y: 94 },
+      { id: 'service-a', label: 'SERVIÇO', x: 240, y: 36 },
+      { id: 'queue', label: 'FILA', x: 240, y: 94 },
       { id: 'service-b', label: 'SERVIÇO', x: 140, y: 94 },
       { id: 'database', label: 'BANCO', x: 40, y: 94 },
     ],

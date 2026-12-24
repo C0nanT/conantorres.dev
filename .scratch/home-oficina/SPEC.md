@@ -153,7 +153,7 @@ As seções com identificador entram no índice lateral; a frase não entra.
 ### Diagramas de arquitetura
 
 - Linhas finas turquesa, como planta técnica, atrás da moldura e atrás da frase de destaque.
-- Mostram: cliente → API → fila → serviços → banco.
+- Mostram: cliente → API → serviço → fila → serviço → banco.
 - Um pulso leve percorre as linhas, animando só transform ou opacidade, e fica parado com `prefers-reduced-motion`.
 - São decorativos: escondidos de leitores de tela e sem atrapalhar a leitura.
 

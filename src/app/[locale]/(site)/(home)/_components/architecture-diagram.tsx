@@ -42,8 +42,8 @@ interface ArchitectureDiagramProps {
 }
 
 /**
- * Blueprint-style client -> API -> queue -> services -> database lines, in
- * turquoise. Purely decorative: hidden from assistive tech. A dot walks the
+ * Blueprint-style client -> API -> service -> queue -> service -> database
+ * lines, in turquoise. Purely decorative: hidden from assistive tech. A dot walks the
  * whole chain along the dashed lines, going into each node and out the other side,
  * and waits inside the queue while a spinner turns there; with reduced motion both
  * are hidden and only the static drawing is left.
