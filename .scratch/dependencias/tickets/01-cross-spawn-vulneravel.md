@@ -13,7 +13,7 @@ Status: ready-for-human
 - [x] `pnpm audit` sem alertas do `cross-spawn`
 - [x] Hook de pre-commit continua funcionando
 - [x] `pnpm check`, `pnpm typecheck`, `pnpm test` e `pnpm build` passam
-- [ ] Alertas fechados no GitHub depois do push
+- [x] Alertas fechados no GitHub depois do push
 
 ## Comments
 
