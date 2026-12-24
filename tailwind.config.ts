@@ -82,11 +82,6 @@ export default {
           from: { transform: 'scaleX(1)' },
           to: { transform: 'scaleX(0)' },
         },
-        'diagram-pulse': {
-          '0%': { opacity: '0' },
-          '8%': { opacity: '0.9' },
-          '22%, 100%': { opacity: '0' },
-        },
         'recommendation-bar-in': {
           from: { opacity: '0' },
           to: { opacity: '1' },
@@ -99,7 +94,6 @@ export default {
         // `both` mantém o estado inicial durante o atraso
         'recommendation-countdown': 'recommendation-countdown 1s linear both',
         'recommendation-bar-in': 'recommendation-bar-in 0.25s ease-out both',
-        'diagram-pulse': 'diagram-pulse 6s ease-in-out infinite both',
       },
     },
   },
